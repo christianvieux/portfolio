@@ -2,7 +2,7 @@
 'use client'
 
 import { Switch } from '@heroui/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 export const MoonIcon = (props) => (
     <svg
@@ -38,12 +38,14 @@ export const SunIcon = (props) => (
     </svg>
 )
 
+const subscribe = () => () => {}
+
 export default function DarkModeSwitch({
     isDarkMode,
     setIsDarkMode,
     ...props
 }) {
-    const [mounted, setMounted] = useState(false)
+    const mounted = useSyncExternalStore(subscribe, () => true, () => false)
 
     const handleToggle = (isSelected) => {
         setIsDarkMode(isSelected)
@@ -57,10 +59,6 @@ export default function DarkModeSwitch({
         }
     }, [isDarkMode, mounted])
 
-    // Prevent hydration mismatch
-    useEffect(() => {
-        setMounted(true)
-    }, [])
     if (!mounted) return null
 
     return (

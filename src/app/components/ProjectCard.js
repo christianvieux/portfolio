@@ -7,7 +7,8 @@ import Chip from './Chip'
 import Link from 'next/link'
 import Separator from './Seperator'
 import { Button } from '@heroui/react'
-import { Globe, Github, Video } from 'lucide-react'
+import { Globe, Video } from 'lucide-react'
+import Github from '../Icons/GitHub'
 
 // ─── Meta row — handles solo vs team ─────────────────────────────────────────
 

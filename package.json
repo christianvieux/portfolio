@@ -4,27 +4,35 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "next dev --turbopack",
+        "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "next lint"
+        "lint": "eslint ."
     },
     "dependencies": {
-        "@heroui/react": "^3.0.2",
+        "@heroui/react": "^3.2.7",
+        "@heroui/styles": "^3.2.7",
+        "@internationalized/date": "^3.12.4",
+        "@react-aria/ssr": "^3.10.1",
+        "@react-aria/utils": "^3.34.1",
         "embla-carousel-react": "^8.6.0",
-        "lucide-react": "^0.511.0",
-        "next": "^15.5.6",
-        "react": "^19.0.0",
-        "react-dom": "^19.0.0",
+        "lucide-react": "^1.74.0",
+        "next": "^16.4.6",
+        "react": "^19.3.1",
+        "react-aria": "^3.53.1",
+        "react-aria-components": "^1.22.1",
+        "react-dom": "^19.3.1",
         "react-markdown": "^10.1.0"
     },
     "devDependencies": {
-        "@eslint/eslintrc": "^3",
-        "@tailwindcss/postcss": "^4",
-        "eslint": "^9",
-        "eslint-config-next": "15.3.2",
-        "prettier": "^3.8.1",
-        "prettier-plugin-tailwindcss": "^0.7.2",
-        "tailwindcss": "^4"
+        "@tailwindcss/postcss": "^4.3.5",
+        "eslint": "^9.39.5",
+        "eslint-config-next": "16.4.6",
+        "prettier": "^3.10.1",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "tailwindcss": "^4.3.5"
+    },
+    "engines": {
+        "node": ">=20.19.0"
     }
 }

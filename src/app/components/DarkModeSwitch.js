@@ -1,86 +1,39 @@
-// components/DarkModeSwitch.js
 'use client'
 
-import { Switch } from '@heroui/react'
-import { useEffect, useSyncExternalStore } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
-export const MoonIcon = (props) => (
-    <svg
-        aria-hidden="true"
-        focusable="false"
-        height="1em"
-        role="presentation"
-        viewBox="0 0 24 24"
-        width="1em"
-        {...props}
-    >
-        <path
-            d="M21.53 15.93c-.16-.27-.61-.69-1.73-.49a8.46 8.46 0 01-1.88.13 8.409 8.409 0 01-5.91-2.82 8.068 8.068 0 01-1.44-8.66c.44-1.01.13-1.54-.09-1.76s-.77-.55-1.83-.11a10.318 10.318 0 00-6.32 10.21 10.475 10.475 0 007.04 8.99 10 10 0 002.89.55c.16.01.32.02.48.02a10.5 10.5 0 008.47-4.27c.67-.93.49-1.519.32-1.79z"
-            fill="currentColor"
-        />
-    </svg>
-)
+export default function DarkModeSwitch() {
+    function toggleTheme() {
+        const root = document.documentElement
+        const theme =
+            root.dataset.theme ??
+            (window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light')
+        const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
-export const SunIcon = (props) => (
-    <svg
-        aria-hidden="true"
-        focusable="false"
-        height="1em"
-        role="presentation"
-        viewBox="0 0 24 24"
-        width="1em"
-        {...props}
-    >
-        <g fill="currentColor">
-            <path d="M19 12a7 7 0 11-7-7 7 7 0 017 7z" />
-            <path d="M12 22.96a.969.969 0 01-1-.96v-.08a1 1 0 012 0 1.038 1.038 0 01-1 1.04zm7.14-2.82a1.024 1.024 0 01-.71-.29l-.13-.13a1 1 0 011.41-1.41l.13.13a1 1 0 010 1.41.984.984 0 01-.7.29zm-14.28 0a1.024 1.024 0 01-.71-.29 1 1 0 010-1.41l.13-.13a1 1 0 011.41 1.41l-.13.13a1 1 0 01-.7.29zM22 13h-.08a1 1 0 010-2 1.038 1.038 0 011.04 1 .969.969 0 01-.96 1zM2.08 13H2a1 1 0 010-2 1.038 1.038 0 011.04 1 .969.969 0 01-.96 1zm16.93-7.01a1.024 1.024 0 01-.71-.29 1 1 0 010-1.41l.13-.13a1 1 0 011.41 1.41l-.13.13a.984.984 0 01-.7.29zm-14.02 0a1.024 1.024 0 01-.71-.29l-.13-.14a1 1 0 011.41-1.41l.13.13a1 1 0 010 1.41.97.97 0 01-.7.3zM12 3.04a.969.969 0 01-1-.96V2a1 1 0 012 0 1.038 1.038 0 01-1 1.04z" />
-        </g>
-    </svg>
-)
-
-const subscribe = () => () => {}
-
-export default function DarkModeSwitch({
-    isDarkMode,
-    setIsDarkMode,
-    ...props
-}) {
-    const mounted = useSyncExternalStore(subscribe, () => true, () => false)
-
-    const handleToggle = (isSelected) => {
-        setIsDarkMode(isSelected)
-        localStorage.setItem('darkMode', JSON.stringify(isSelected))
+        root.dataset.theme = nextTheme
+        try {
+            localStorage.setItem('darkMode', String(nextTheme === 'dark'))
+        } catch {
+            // The theme can still be changed when storage is restricted.
+        }
     }
 
-    // Apply theme class
-    useEffect(() => {
-        if (mounted) {
-            document.documentElement.classList.toggle('dark', isDarkMode)
-        }
-    }, [isDarkMode, mounted])
-
-    if (!mounted) return null
-
     return (
-        <Switch
-            size="sm"
-            isSelected={isDarkMode}
-            onChange={handleToggle}
-            {...props}
+        <button
+            type="button"
+            className="theme-button grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-panel text-violet-ink hover:border-violet-ink"
+            onClick={toggleTheme}
         >
-            {({ isSelected }) => (
-                <Switch.Control>
-                    <Switch.Thumb>
-                        <Switch.Icon>
-                            {isSelected ? (
-                                <MoonIcon className="size-3 text-primary opacity-100" />
-                            ) : (
-                                <SunIcon className="size-3 text-yellow-300 opacity-100" />
-                            )}
-                        </Switch.Icon>
-                    </Switch.Thumb>
-                </Switch.Control>
-            )}
-        </Switch>
+            <span className="theme-when-light">
+                <Moon size={17} aria-hidden="true" />
+                <span className="sr-only">Switch to dark theme</span>
+            </span>
+            <span className="theme-when-dark">
+                <Sun size={18} aria-hidden="true" />
+                <span className="sr-only">Switch to light theme</span>
+            </span>
+        </button>
     )
 }

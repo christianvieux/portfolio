@@ -1,47 +1,34 @@
-// components/TechStack.js
-import Chip from '../components/Chip'
-import { techStackData } from '../data/techStack'
+import { technologies, techStackData } from '../data/techStack'
+import Chip from './Chip'
 
-function TechCategory({ title, variant, items = [] }) {
+export function TechnologyList({ items, label }) {
     return (
-        <div className="space-y-2.5">
-            <h3 className="text-xs font-bold tracking-wide text-primary uppercase">
-                {title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                    <Chip
-                        key={item.label}
-                        label={item.label}
-                        icon={item.icon}
-                        variant={variant}
-                    />
-                ))}
-            </div>
-        </div>
+        <ul aria-label={label} className="flex flex-wrap gap-1.5">
+            {items.map((id) => (
+                <li key={id}>
+                    <Chip {...technologies[id]} />
+                </li>
+            ))}
+        </ul>
     )
 }
 
-export default function TechStack({
-    title = 'Tech Stack',
-    categories = techStackData,
-    className = '',
-}) {
+export default function TechStack() {
     return (
-        <aside className={`space-y-6 ${className}`}>
-            <h2 className="text-xl font-bold tracking-wide text-foreground uppercase">
-                {title}
+        <section aria-labelledby="tech-stack-heading" className="min-w-0">
+            <h2 id="tech-stack-heading" className="section-title">
+                Tech stack
             </h2>
-            <div className="space-y-6">
-                {categories.map((category) => (
-                    <TechCategory
-                        key={category.title}
-                        title={category.title}
-                        variant={category.variant}
-                        items={category.items}
-                    />
+            <div className="mt-4 space-y-3.5">
+                {techStackData.map(({ title, items }) => (
+                    <div key={title}>
+                        <h3 className="mb-1.5 text-sm font-semibold text-ink">
+                            {title}
+                        </h3>
+                        <TechnologyList items={items} />
+                    </div>
                 ))}
             </div>
-        </aside>
+        </section>
     )
 }

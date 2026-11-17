@@ -1,21 +1,30 @@
-// data/aboutContent.js
-export const aboutContent = {
-    mainDescription: `I’m a **full-stack software engineer** focused on building scalable, user-facing applications.
+export const aboutContent = `I enjoy building applications that are easy to use and figuring out what makes them work behind the scenes. My projects have taken me from React interfaces and APIs to databases, background jobs, and AWS deployments.
 
-I’ve been programming since **2014**, starting out with game development projects and gradually developing a deeper interest in software engineering. Over the past two years, I transitioned into web development, built full-stack applications from scratch, and completed **General Assembly’s Software Engineering Bootcamp**.
+I’m looking for a software engineering role where I can contribute to full-stack projects and grow in backend and cloud development.`
 
-I’ve also used **AWS** to deploy and manage applications, and I’m continuing to build a deeper understanding of how systems scale in real-world environments.
-
-I’m looking to join a team where I can contribute, keep improving, and help build products people actually use.
-  `,
-    skills: {
-        frontend: [
-            'React',
-            'Next.js',
-            'Tailwind CSS',
-            'HTML/CSS',
-            'JavaScript',
-        ],
-        backend: ['Node.js', 'SQL', 'Azure', 'WSL', 'Vercel', 'Render'],
+export const careerJourney = [
+    {
+        label: 'Around 2014',
+        title: 'Started making games',
+        description:
+            'Learned to program by building Roblox games, scripting movement, and bringing characters to life.',
     },
-}
+    {
+        label: 'Web development',
+        title: 'Trained in software engineering',
+        description:
+            'Moved into web development and completed General Assembly’s Software Engineering Bootcamp.',
+    },
+    {
+        label: 'Full-stack projects',
+        title: 'Built and deployed web apps',
+        description:
+            'Worked on solo and team projects and took on AWS deployments for the applications I helped build.',
+    },
+    {
+        label: 'Now',
+        title: 'Deepening my backend skills',
+        description:
+            'I’m using TrackFusionWeb to learn more about background jobs, infrastructure automation, and deployment testing.',
+    },
+]

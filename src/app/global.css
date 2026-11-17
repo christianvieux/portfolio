@@ -1,123 +1,250 @@
-/* Import Tailwindcss && Hero UI styles*/
 @import 'tailwindcss';
 @import '@heroui/styles';
 
-/* Tailwind CSS */
-@layer theme, base, components, utilities;
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/preflight.css' layer(base);
-@import 'tailwindcss/utilities.css' layer(utilities);
-
-/* Dark Variant */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* DARK THEME */
-/* @media (prefers-color-scheme: dark)*/
-.dark {
-    /* :root { */
-    --color-background: #0c0509; /** page background */
-    --color-foreground: #ffffff; /** main text, links */
-    --color-primary: #9b7ebd; /** buttons, links, highlights */
-    --color-primary-hover: #c7aedd; /** hover for buttons/links */
-    --color-secondary: #1b1a28; /** cards, modals, sections */
-    --color-secondary-hover: #2b2639; /** hover bg for cards or buttons */
-    --color-secondary-foreground: #d4bee4; /** text/icons on cards or modals */
-    --color-accent: #d4bee4; /** tags, pills, outlines, borders */
-    --color-accent-foreground: #3b1e54; /** text/icons inside tags/pills */
-    --color-muted: #1e1a25; /** disabled bg, dividers, subtle areas */
-    --color-muted-foreground: #a1a1aa; /** disabled/help text, placeholders */
-
-    /* Success / Warning / Error */
-    --color-success: #4ade80;
-    --color-success-hover: #22c55e;
-    --color-success-foreground: #052e16;
-
-    /* Tags */
-    --color-tag-b: #7abfb3;
-    --color-tag-b-bg: #7abfb31a;
-    --color-tag-b-border: #7abfb34d;
-
-    --color-tag-c: #c4a96b;
-    --color-tag-c-bg: #c4a96b1a;
-    --color-tag-c-border: #c4a96b4d;
-
-    /* Shadow Card */
-    --shadow-card:
-        0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3); /** card/drop shadow */
-    /* } */
+@theme inline {
+    --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+    --color-canvas: var(--portfolio-canvas);
+    --color-panel: var(--portfolio-panel);
+    --color-ink: var(--portfolio-ink);
+    --color-subtle: var(--portfolio-subtle);
+    --color-line: var(--portfolio-line);
+    --color-action: var(--portfolio-action);
+    --color-on-action: var(--portfolio-on-action);
+    --color-violet-ink: var(--portfolio-violet-ink);
+    --color-violet-tint: var(--portfolio-violet-tint);
+    --color-violet-line: var(--portfolio-violet-line);
+    --color-teal-ink: var(--portfolio-teal-ink);
+    --color-teal-tint: var(--portfolio-teal-tint);
+    --color-teal-line: var(--portfolio-teal-line);
+    --color-gold-ink: var(--portfolio-gold-ink);
+    --color-gold-tint: var(--portfolio-gold-tint);
+    --color-gold-line: var(--portfolio-gold-line);
+    --color-green-ink: var(--portfolio-green-ink);
+    --color-green-tint: var(--portfolio-green-tint);
+    --color-green-line: var(--portfolio-green-line);
 }
 
-/* LIGHT THEME */
-@theme {
-    --color-background: #f4f5f7; /* page background */
-    --color-foreground: #111318; /* main text, links */
-    --color-primary: #6b4fa8; /* buttons, links, highlights */
-    --color-primary-hover: #3d2b72; /* hover for buttons/links */
-    --color-secondary: #ffffff; /* cards, modals, sections */
-    --color-secondary-hover: #eceef2; /* hover bg for cards or buttons */
-    --color-secondary-foreground: #252830; /* text/icons on cards or modals */
-    --color-accent: #a899ce; /* tags, pills, outlines, borders */
-    --color-accent-foreground: #ffffff; /* text/icons inside tags/pills */
-    --color-muted: #eceef2; /* disabled bg, dividers, subtle areas */
-    --color-muted-foreground: #6b7080; /* disabled/help text, placeholders */
-    /* Success / Warning / Error */
-    --color-success: #4caf7d;
-    --color-success-hover: #3e9b6c;
-    --color-success-foreground: #ffffff;
-    /* Tags */
-    --color-tag-b: #3d7a70;
-    --color-tag-b-bg: #3d7a701a;
-    --color-tag-b-border: #3d7a704d;
-    --color-tag-c: #8a6e2f;
-    --color-tag-c-bg: #8a6e2f1a;
-    --color-tag-c-border: #8a6e2f4d;
-    /* Card shadow */
-    --shadow-card:
-        0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
-
-    /* Custom breakpoint */
-    --breakpoint-nav: 950px;
+:root {
+    color-scheme: light dark;
+    --portfolio-canvas: light-dark(#f5f4f8, #110d17);
+    --portfolio-panel: light-dark(#ffffff, #1c1726);
+    --portfolio-ink: light-dark(#201a2b, #f5effb);
+    --portfolio-subtle: light-dark(#5e566a, #bbb0c7);
+    --portfolio-line: light-dark(#ded8e7, #393045);
+    --portfolio-action: light-dark(#64469b, #c6abf3);
+    --portfolio-on-action: light-dark(#ffffff, #211337);
+    --portfolio-violet-ink: light-dark(#593987, #d2b9f7);
+    --portfolio-violet-tint: light-dark(#eee7f7, #2a2040);
+    --portfolio-violet-line: light-dark(#cfc0e3, #5d447d);
+    --portfolio-teal-ink: light-dark(#285e57, #9ed5c8);
+    --portfolio-teal-tint: light-dark(#eaf4f1, #203335);
+    --portfolio-teal-line: light-dark(#bdd9d1, #365c56);
+    --portfolio-gold-ink: light-dark(#73541f, #e3c582);
+    --portfolio-gold-tint: light-dark(#f8f1e4, #352b22);
+    --portfolio-gold-line: light-dark(#e4d3ae, #655135);
+    --portfolio-green-ink: light-dark(#1d6747, #a0ddb9);
+    --portfolio-green-tint: light-dark(#e9f5ee, #203329);
+    --portfolio-green-line: light-dark(#b6d9c3, #426956);
 }
 
-/* Giving smooth changes to colors */
-:root,
-.dark {
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-}
-body {
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+:root[data-theme='light'] {
+    color-scheme: light;
 }
 
-/* smooth scrolling behavior (added for the nav bar buttons) */
-html {
-  scroll-behavior: smooth;
+:root[data-theme='dark'] {
+    color-scheme: dark;
 }
 
+:root[data-theme='dark'] {
+    --theme-when-light: none;
+    --theme-when-dark: inline-flex;
+}
 
-/* Define custom utilities */
-@layer utilities {
-    .fade-in {
-        animation: fadeIn 0.5s ease-out forwards;
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --theme-when-light: none;
+        --theme-when-dark: inline-flex;
     }
 }
 
-/* Define custom components */
-@layer components {
-    .card {
-        box-shadow: var(--shadow-card);
-    }
+.theme-when-light {
+    display: var(--theme-when-light, inline-flex);
 }
 
-/* This styling is for the react-markdown */
+.theme-when-dark {
+    display: var(--theme-when-dark, none);
+}
+
 @layer base {
-    strong,
-    b {
-        @apply font-semibold text-[color:var(--color-primary)];
+    html {
+        scroll-padding-top: 4.75rem;
+    }
+
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--portfolio-action);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .page-width {
+        width: min(100% - clamp(2rem, 6vw, 5rem), 68rem);
+        margin-inline: auto;
+    }
+
+    .site-header {
+        background: color-mix(
+            in srgb,
+            var(--portfolio-canvas) 94%,
+            transparent
+        );
+        backdrop-filter: blur(12px);
+    }
+
+    .skip-link:not(:focus) {
+        @apply sr-only;
+    }
+
+    .skip-link:focus {
+        inset: 0.5rem auto auto 1rem;
+    }
+
+    .nav-link {
+        @apply inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium text-subtle hover:text-violet-ink;
+    }
+
+    .hero-title {
+        font-size: clamp(2.45rem, 7vw, 4rem);
+        line-height: 1.06;
+        letter-spacing: -0.055em;
+    }
+
+    .action {
+        @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold min-[380px]:gap-2 min-[380px]:px-3.5 sm:px-4;
+    }
+
+    .action-primary {
+        @apply border-action bg-action text-on-action;
+    }
+
+    .action-primary:hover {
+        background: color-mix(
+            in srgb,
+            var(--portfolio-action) 91%,
+            var(--portfolio-on-action)
+        );
+    }
+
+    .action-secondary {
+        @apply border-line bg-panel text-ink hover:border-violet-ink hover:text-violet-ink;
+    }
+
+    .section-title {
+        @apply text-2xl font-bold tracking-tight sm:text-[1.75rem];
+        line-height: 1.18;
+    }
+
+    .section-spacing {
+        @apply pb-8 sm:pb-10;
+    }
+
+    .section-spacing.border-t {
+        @apply pt-7 sm:pt-8;
+    }
+
+    .filter-button {
+        @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-panel px-3.5 text-sm font-medium text-subtle hover:border-violet-ink hover:text-violet-ink;
+    }
+
+    .filter-button[aria-pressed='true'] {
+        @apply border-violet-line bg-violet-tint font-semibold text-violet-ink;
+    }
+
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 2px 4px rgb(24 14 36 / 4%);
+    }
+
+    .project-image {
+        @apply relative aspect-2/1 overflow-hidden border-b border-line bg-violet-tint;
+    }
+
+    .project-featured .project-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .portfolio-link {
+        @apply inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-violet-ink hover:underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .journey-list {
+        padding-inline-start: 0.375rem;
+    }
+
+    .journey-stop {
+        @apply relative border-l border-violet-line pl-4;
+    }
+
+    .journey-stop::before {
+        @apply absolute top-1.5 -left-1 block size-2 rounded-full bg-action;
+        content: '';
+    }
+
+    .game-summary {
+        @apply cursor-pointer list-none rounded-xl px-4 py-3.5 hover:bg-violet-tint sm:px-5;
+    }
+
+    .game-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details[open] > .game-summary svg {
+        transform: rotate(180deg);
+    }
+
+    @media (min-width: 900px) {
+        .project-featured {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+
+        .project-featured .project-image {
+            aspect-ratio: auto;
+            border-block-end: 0;
+            border-inline-end: 1px solid var(--portfolio-line);
+        }
+
+        .project-featured .project-image img {
+            padding: 1.25rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .journey-list {
+            padding-inline-start: 0;
+        }
+
+        .journey-stop {
+            @apply border-t border-l-0 pt-3 pl-0;
+        }
+
+        .journey-stop::before {
+            @apply -top-1 left-0;
+        }
     }
 }

@@ -1,217 +1,101 @@
-// components/ProjectCard.js
-
-'use client'
-
 import Image from 'next/image'
-import Chip from './Chip'
-import Link from 'next/link'
-import Separator from './Seperator'
-import { Button } from '@heroui/react'
-import { Globe, Video } from 'lucide-react'
-import Github from '../Icons/GitHub'
+import { ArrowUpRight, Code } from 'lucide-react'
+import { TechnologyList } from './TechStack'
 
-// ─── Meta row — handles solo vs team ─────────────────────────────────────────
-
-const MetaRow = ({ stats, eyebrow }) => {
-    const isTeam = eyebrow.type === 'team'
+export default function ProjectCard({ project }) {
+    const {
+        id,
+        title,
+        context,
+        featured,
+        thumbnail,
+        description,
+        contribution,
+        highlights,
+        tech,
+        links,
+    } = project
 
     return (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
-            <span>{stats.year}</span>
-            <span className="text-muted-foreground/40">/</span>
-
-            {isTeam ? (
-                <span>Team project</span>
-            ) : (
-                <span>Solo project</span>
-            )}
-
-            {stats.highlight && (
-                <>
-                    <span className="text-muted-foreground/40">/</span>
-                    <span className="font-medium text-foreground">
-                        {stats.highlight}
-                    </span>
-                </>
-            )}
-        </div>
-    )
-}
-
-// ─── Thumbnail ────────────────────────────────────────────────────────────────
-
-const Thumbnail = ({ image, title }) => (
-    <div className="relative aspect-video w-full rounded-lg border-primary/10 bg-background/30">
-        {image ? (
-            <Image
-                src={image}
-                alt={title}
-                fill
-                className="m-auto !h-max max-h-[90%] !w-max max-w-[90%] rounded-sm border-3 border-primary/40 object-contain"
-            />
-        ) : (
-            <div className="flex h-full w-full items-center justify-center">
-                <span className="text-xs text-muted-foreground">
-                    No preview
-                </span>
+        <article
+            aria-labelledby={`${id}-title`}
+            className={`project-card h-full min-w-0 overflow-hidden rounded-2xl border bg-panel ${featured ? 'project-featured border-violet-line' : 'border-line'}`}
+        >
+            <div className="project-image">
+                <Image
+                    src={thumbnail}
+                    alt={`${title} application screenshot`}
+                    fill
+                    sizes={
+                        featured
+                            ? '(min-width: 1160px) 480px, (min-width: 900px) 45vw, 100vw'
+                            : '(min-width: 1160px) 540px, (min-width: 640px) 50vw, 100vw'
+                    }
+                    className={
+                        featured ? 'object-contain' : 'object-cover object-top'
+                    }
+                />
             </div>
-        )}
-    </div>
-)
-
-// ─── Tech chips row — max 3 visible + overflow count ─────────────────────────
-
-const TechRow = ({ tech }) => (
-    <div className="flex flex-wrap gap-1.5">
-        {tech.slice(0, 3).map((t) => (
-            <Chip
-                key={t.name}
-                label={t.name}
-                icon={t.icon}
-                variant={t.variant || 'tag-a'}
-            />
-        ))}
-
-        {tech.length > 3 && (
-            <Chip label={`+${tech.length - 3}`} variant="tag-a" />
-        )}
-    </div>
-)
-
-// ─── Main card ────────────────────────────────────────────────────────────────
-
-const ProjectCard = ({
-    id,
-    thumbnail,
-    card,
-    meta,
-    demo,
-    tech,
-    className = '',
-    onOpenModal = () => {
-        console.warn('onOpenModal not passed on ProjectCard')
-    },
-    ...props
-}) => {
-    const { title, description, solves, stats, badges, eyebrow } = card
-
-    const handleOpen = () => onOpenModal?.(id)
-
-    return (
-        <>
-            <div
-                className={`relative flex w-full max-w-xs flex-col rounded-lg border-2 border-primary/40 bg-secondary transition-all duration-200 ease-in-out ${className} `}
-                {...props}
-            >
-                {/* Thumbnail */}
-                <Thumbnail image={thumbnail} title={title} />
-
-                {/* Body */}
-                <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-4">
-                    {/* Row: title + badges */}
-                    <div className="flex justify-between gap-3">
-                        <h3 className="text-md leading-snug font-semibold text-foreground transition-colors">
-                            {title}
-                        </h3>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                            {badges.featured && (
-                                <Chip
-                                    label="Featured"
-                                    variant="status-featured"
-                                    dot
-                                />
-                            )}
-                            {badges.live && (
-                                <Chip label="Live" variant="status-live" dot />
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Description */}
-                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                        {description}
+            <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-6">
+                <p className="mb-1.5 text-xs font-semibold text-violet-ink">
+                    {featured ? `Featured project · ${context}` : context}
+                </p>
+                <h3
+                    id={`${id}-title`}
+                    className={
+                        featured
+                            ? 'text-2xl font-bold tracking-tight sm:text-3xl'
+                            : 'text-xl font-bold tracking-tight'
+                    }
+                >
+                    {title}
+                </h3>
+                <p
+                    className={`mt-2 text-sm leading-relaxed ${featured ? 'font-medium text-ink' : 'text-subtle'}`}
+                >
+                    {description}
+                </p>
+                {contribution && (
+                    <p className="mt-1.5 text-sm leading-relaxed text-subtle">
+                        {contribution}
                     </p>
-
-                    {/* Solves */}
-                    {solves && (
-                        <p className="text-[11px] text-muted-foreground italic">
-                            Solves: {solves}
-                        </p>
-                    )}
-
-                    {/* Meta */}
-                    <MetaRow stats={stats} eyebrow={eyebrow} />
-
-                    {/* Footer: chips + links */}
-                    <div className="mt-auto flex flex-col justify-between gap-3 pt-1">
-                        <TechRow tech={tech} />
-
-                        {/* Separator */}
-                        <div className="flex items-center gap-2 text-muted-foreground opacity-50">
-                            <Separator className="flex-1" />
-                            <p className="text-sm whitespace-nowrap">Links</p>
-                            <Separator className="flex-1" />
-                        </div>
-
-                        {/* Action links */}
-                        {meta?.links && (
-                            <div
-                                className="flex items-center gap-4"
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {meta.links.live && (
-                                    <Link
-                                        href={meta.links.live}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <Chip
-                                            label="Live"
-                                            icon={Globe}
-                                            variant="link"
-                                            rawIcon
-                                        />
-                                    </Link>
-                                )}
-                                {meta.links.github && (
-                                    <Link
-                                        href={meta.links.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <Chip
-                                            label="Code"
-                                            icon={Github}
-                                            variant="link"
-                                            rawIcon
-                                        />
-                                    </Link>
-                                )}
-                                {/* Modal Video trigger */}
-                                {demo && (
-                                    <Button
-                                        size="sm"
-                                        variant="ghost"
-                                        className={'p-0 hover:bg-transparent'}
-                                        onClick={handleOpen}
-                                    >
-                                        <Chip
-                                            label="Demo"
-                                            icon={Video}
-                                            variant="link"
-                                            rawIcon
-                                        />
-                                    </Button>
-                                )}
-                            </div>
+                )}
+                {highlights && (
+                    <dl className="mt-4 space-y-3 border-t border-line pt-3 text-sm leading-relaxed">
+                        {highlights.map(
+                            ({ title: label, description: detail }) => (
+                                <div key={label}>
+                                    <dt className="font-semibold text-ink">
+                                        {label}
+                                    </dt>
+                                    <dd className="mt-0.5 text-subtle">
+                                        {detail}
+                                    </dd>
+                                </div>
+                            )
                         )}
+                    </dl>
+                )}
+                <div className="mt-auto pt-4">
+                    <TechnologyList items={tech} label="Technologies" />
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-0.5 border-t border-line pt-1.5">
+                        {links.map(({ label, url, type }) => {
+                            const Icon = type === 'live' ? ArrowUpRight : Code
+                            return (
+                                <a
+                                    key={url}
+                                    href={url}
+                                    aria-label={`${label} for ${title}`}
+                                    className="portfolio-link"
+                                >
+                                    <Icon size={16} aria-hidden="true" />
+                                    {label}
+                                </a>
+                            )
+                        })}
                     </div>
                 </div>
             </div>
-        </>
+        </article>
     )
 }
-
-export default ProjectCard

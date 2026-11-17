@@ -1,52 +1,31 @@
-// sections/ProjectsSection.js
 import ProjectCard from '../components/ProjectCard'
-import { useCallback, useMemo, useState } from 'react'
-import ProjectModal from '../components/ProjectModal'
+import ProjectFilter from '../components/ProjectFilter'
 import { projects } from '../data/projectsContent'
+import { technologies } from '../data/techStack'
 
-const ProjectsSection = ({ className }) => {
-    const [selectedProjectId, setSelectedProjectId] = useState(null)
+const filters = [
+    { id: 'all', label: 'All projects' },
+    ...['node', 'aws'].map((id) => ({ id, label: technologies[id].label })),
+]
 
-    const selectedProject = useMemo(
-        () => projects.find((project) => project.id === selectedProjectId) ?? null,
-        [selectedProjectId]
-    )
-
-    const handleOpenProject = useCallback((projectId) => {
-        setSelectedProjectId(projectId)
-    }, [])
-
-    const handleOpenChange = useCallback((isOpen) => {
-        if (!isOpen) {
-            setSelectedProjectId(null)
-        }
-    }, [])
+export default function ProjectsSection() {
+    const entries = projects.map((project) => ({
+        id: project.id,
+        filters: project.tech,
+        featured: project.featured,
+        card: <ProjectCard project={project} />,
+    }))
 
     return (
-        <section id="projects" className={className}>
-            <div className="max-w-6xl py-8">
-                <h2 className="mb-8 text-2xl font-bold text-foreground uppercase">
-                    Web Development Projects
-                </h2>
-
-                {/* Grid: 1 col mobile → 2 col md+ */}
-                <div className="flex flex-wrap justify-start gap-8 p-4">
-                    {projects.map((project) => (
-                        <ProjectCard
-                            key={project.id}
-                            onOpenModal={handleOpenProject}
-                            {...project}
-                        />
-                    ))}
-                </div>
-            </div>
-            <ProjectModal
-                project={selectedProject}
-                isOpen={Boolean(selectedProject)}
-                onOpenChange={handleOpenChange}
-            />
+        <section
+            id="projects"
+            aria-labelledby="projects-heading"
+            className="section-spacing grid items-center gap-y-4 border-t border-line sm:grid-cols-[1fr_auto] sm:gap-x-4"
+        >
+            <h2 id="projects-heading" className="section-title">
+                Selected projects
+            </h2>
+            <ProjectFilter filters={filters} entries={entries} />
         </section>
     )
 }
-
-export default ProjectsSection

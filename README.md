@@ -1,46 +1,34 @@
 # My Portfolio
 
-Hello! 👋 This is the code behind my personal portfolio website. I built it to showcase my projects and share a bit about who I am with potential recruiters, employers, and fellow developers.
+Hello! 👋 This is the site I use to share my software projects, the tools I work with, and how I got into programming. It features TrackFusionWeb, a few of my other full-stack projects, and a look at my earlier game development work.
 
-**[Check out the live website](https://www.christianvieuxdev.com/)** 🌐
+**[Visit the live portfolio](https://www.christianvieuxdev.com/)** 🌐
 
-## About This Project
+The site uses the Next.js App Router, React, JavaScript, and Tailwind CSS. HeroUI handles media dialogs, React Markdown renders the About copy, and Lucide and local SVGs provide the icons.
 
-I created this using Next.js and Tailwind CSS. It's a straightforward portfolio site that includes:
+## Run it locally
 
-- Information about me and my journey
-- Projects I've worked on
-- My current tech stack
-- Ways to contact me
-
-## A Note About the Code
-
-This was built primarily for my own use, so you might find some areas where the code could be more organized or better structured. While it works well for my needs, it wasn't initially designed with the intention of being a template for others.
-
-That said, feel free to:
-
-- Take inspiration from it
-- Learn from what I did
-- Use pieces of it for your own portfolio
-
-## Getting Started
-
-If you want to run this locally:
+Use Node.js 22 or 24 LTS and npm. The package minimum is Node.js 20.19.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run the development server
+npm ci
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) to check it out.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Future Plans
+| Command         | What it does                                           |
+| --------------- | ------------------------------------------------------ |
+| `npm run dev`   | Starts the development server.                         |
+| `npm run lint`  | Runs ESLint with the Next.js Core Web Vitals rules.    |
+| `npm run build` | Creates the production build.                          |
+| `npm start`     | Serves the production build after it has been created. |
 
-I might clean up the code and make it more customizable in the future, but for now, it serves its primary purpose - showing my work to potential employers and collaborators.
+## Where things live
 
-## Questions?
+- `src/app/data` holds the profile, contact details, career journey, tech stack, projects, and media links.
+- `src/app/sections` lays out the page, and `src/app/components` holds shared UI and interactive controls.
+- `src/app/global.css` defines the layout and theme colors. The theme follows the visitor's system preference until they choose one.
+- `public/resume.pdf` is the file served by the resume download button.
 
-Feel free to reach out if you have questions about anything in here. I'm always happy to help fellow developers!
+Feel free to take inspiration for your own portfolio or reach out through the site if you have questions.

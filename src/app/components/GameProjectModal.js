@@ -1,64 +1,96 @@
-// components/GameProjectModal.js
-import { Modal, ModalBackdrop } from '@heroui/react'
-import { useEffect } from 'react'
-import Image from 'next/image'
+'use client'
 
-const GameProjectModal = ({
-    media = {},
-    title,
-    isOpen = false,
-    onOpenChange = () => {},
-}) => {
-    useEffect(() => {
-        console.log('modal is open', isOpen)
-    }, [isOpen])
+import { Modal } from '@heroui/react'
+import { ImageIcon, Play } from 'lucide-react'
+import Image from 'next/image'
+import { useState } from 'react'
+
+export default function GameProjectModal({ title, attachments }) {
+    const [selected, setSelected] = useState(null)
+    const [isOpen, setIsOpen] = useState(false)
+    const [mediaError, setMediaError] = useState(false)
+
+    function openPreview(attachment) {
+        setSelected(attachment)
+        setMediaError(false)
+        setIsOpen(true)
+    }
 
     return (
-        <Modal
-            isOpen={isOpen}
-            onOpenChange={onOpenChange}
-            size="2xl"
-            classnames
-            classNames={{
-                body: '',
-                closeButton: 'hover:bg-secondary text-secondary-foreground',
-            }}
-        >
-            <Modal.Backdrop>
-                <Modal.Container>
-                    <Modal.Dialog className="border-4 border-primary/40 bg-secondary my-auto">
-                        <Modal.CloseTrigger className="border-3 border-primary text-primary" />
-
-                        {/* Title */}
-                        <Modal.Header>
-                            <Modal.Heading className="font-bold">
-                                {title}
-                            </Modal.Heading>
-                        </Modal.Header>
-                        {/* Media content */}
-                        <Modal.Body>
-                            <div className="relative aspect-video w-full">
-                                {media.type === 'video' ? (
-                                    <video
-                                        src={media.url}
-                                        controls
-                                        className="h-full w-full rounded-lg"
-                                    />
+        <>
+            <ul className="mt-auto flex flex-wrap gap-x-3 border-t border-line pt-1">
+                {attachments.map((attachment) => {
+                    const Icon = attachment.type === 'video' ? Play : ImageIcon
+                    return (
+                        <li key={attachment.url}>
+                            <button
+                                type="button"
+                                aria-haspopup="dialog"
+                                className="portfolio-link cursor-pointer text-xs"
+                                aria-label={`${attachment.name} for ${title}`}
+                                onClick={() => openPreview(attachment)}
+                            >
+                                <Icon size={15} aria-hidden="true" />
+                                {attachment.name}
+                            </button>
+                        </li>
+                    )
+                })}
+            </ul>
+            {selected && (
+                <Modal.Backdrop isOpen={isOpen} onOpenChange={setIsOpen}>
+                    <Modal.Container
+                        size="lg"
+                        placement="center"
+                        scroll="inside"
+                    >
+                        <Modal.Dialog className="border border-line bg-panel text-ink">
+                            <Modal.Header className="pr-11">
+                                <Modal.Heading className="text-lg font-semibold text-ink">
+                                    {title} · {selected.name}
+                                </Modal.Heading>
+                            </Modal.Header>
+                            <Modal.CloseTrigger
+                                aria-label="Close preview"
+                                className="text-ink"
+                            />
+                            <Modal.Body>
+                                {mediaError ? (
+                                    <p
+                                        role="status"
+                                        className="py-4 text-subtle"
+                                    >
+                                        This preview could not be loaded.
+                                    </p>
+                                ) : selected.type === 'video' ? (
+                                    isOpen && (
+                                        <video
+                                            src={selected.url}
+                                            controls
+                                            playsInline
+                                            preload="metadata"
+                                            aria-label={selected.name}
+                                            onError={() => setMediaError(true)}
+                                            className="max-h-[65dvh] w-full rounded-md bg-black"
+                                        />
+                                    )
                                 ) : (
-                                    <Image
-                                        src={media.url}
-                                        alt={title}
-                                        fill
-                                        className="m-auto !h-max !w-max rounded-lg border-3 border-primary/20 object-contain"
-                                    />
+                                    <div className="relative h-[min(58dvh,28rem)]">
+                                        <Image
+                                            src={selected.url}
+                                            alt={`${title} · ${selected.name}`}
+                                            fill
+                                            sizes="(min-width: 768px) 640px, 90vw"
+                                            className="object-contain"
+                                            onError={() => setMediaError(true)}
+                                        />
+                                    </div>
                                 )}
-                            </div>
-                        </Modal.Body>
-                    </Modal.Dialog>
-                </Modal.Container>
-            </Modal.Backdrop>
-        </Modal>
+                            </Modal.Body>
+                        </Modal.Dialog>
+                    </Modal.Container>
+                </Modal.Backdrop>
+            )}
+        </>
     )
 }
-
-export default GameProjectModal

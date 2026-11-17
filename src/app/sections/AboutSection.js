@@ -1,40 +1,47 @@
-// sections/AboutSection.js
-import { aboutContent } from '../data/aboutContent'
 import ReactMarkdown from 'react-markdown'
+import TechStack from '../components/TechStack'
+import { aboutContent, careerJourney } from '../data/aboutContent'
 
-const SkillsList = ({ skills }) => {
+export default function AboutSection() {
     return (
-        <ul className="flex flex-wrap gap-2 leading-relaxed text-muted-foreground">
-            {skills.map((skill, index) => (
-                <li
-                    key={`frontend-skill-${index}`}
-                    className="flex items-center"
-                >
-                    <span className="mr-1">•</span>
-                    <span>{skill}</span>
-                </li>
-            ))}
-        </ul>
-    )
-}
-
-const AboutSection = ({ className }) => {
-    const { mainDescription, skills } = aboutContent
-
-    return (
-        <section id="about" className={`${className}`}>
-            <div className="max-w-6xl px-4">
-                <h2 className="mb-8 text-3xl font-bold text-foreground">
-                    About Me
-                </h2>
-                <div className="rounded-lg bg-background">
-                    <div className="mb-8 px-4 text-lg leading-relaxed text-foreground">
-                        <ReactMarkdown>{mainDescription}</ReactMarkdown>
+        <>
+            <div
+                id="about"
+                className="section-spacing grid gap-7 border-t border-line md:grid-cols-[0.85fr_1.15fr] md:gap-12"
+            >
+                <section aria-labelledby="about-heading">
+                    <h2 id="about-heading" className="section-title">
+                        About me
+                    </h2>
+                    <div className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed text-subtle">
+                        <ReactMarkdown>{aboutContent}</ReactMarkdown>
                     </div>
-                </div>
+                </section>
+                <TechStack />
             </div>
-        </section>
+            <section
+                aria-labelledby="journey-heading"
+                className="section-spacing"
+            >
+                <h2 id="journey-heading" className="section-title">
+                    My path into software engineering
+                </h2>
+                <ol className="journey-list mt-5 grid gap-x-6 gap-y-5 md:grid-cols-4">
+                    {careerJourney.map(({ label, title, description }) => (
+                        <li key={title} className="journey-stop">
+                            <p className="text-xs font-semibold text-violet-ink">
+                                {label}
+                            </p>
+                            <h3 className="mt-1 text-base leading-snug font-semibold">
+                                {title}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-relaxed text-subtle">
+                                {description}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        </>
     )
 }
-
-export default AboutSection

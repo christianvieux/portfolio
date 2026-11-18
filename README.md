@@ -32,6 +32,6 @@ Open [http://localhost:3000](http://localhost:3000).
 - Edit `techStack.js` for technology names, icons, category colors, and official links. Use the registry IDs in both your stack and projects. Mark a technology with `projectFilter: true` to offer it as a filter whenever a project uses it.
 - Adjust the `--portfolio-*` color pairs in `src/app/global.css` to change the light and dark palettes. The site follows the system theme until a visitor picks one.
 
-The General Assembly milestone uses the gear mark from [General Assembly’s GitHub profile](https://github.com/generalassembly). A milestone can omit its optional `logo` or use an image from `public/`.
+Milestone `icons` can reference a component or an image from `public/`. The timeline uses the [General Assembly profile mark](https://github.com/generalassembly), the [CUNY brand mark](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and the Blender, Udemy, and Terraform marks from [Simple Icons](https://simpleicons.org/).
 
 Feel free to take inspiration for your own portfolio or reach out through the site if you have questions.

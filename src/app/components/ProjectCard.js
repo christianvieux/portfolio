@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { ArrowUpRight, Code, Star, Video } from 'lucide-react'
 import Chip from './Chip'
+import MarkdownText from './MarkdownText'
 import ProjectModal from './ProjectModal'
 import { TechnologyList } from './TechStack'
 
@@ -53,19 +54,24 @@ export default function ProjectCard({ project }) {
                 >
                     {title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-subtle">
-                    {description}
-                </p>
+                <MarkdownText className="mt-2">{description}</MarkdownText>
                 {contribution && (
-                    <p className="mt-1.5 text-sm leading-relaxed text-subtle">
+                    <MarkdownText className="mt-1.5">
                         {contribution}
-                    </p>
+                    </MarkdownText>
                 )}
                 {(highlights?.length > 0 || demo?.url) && (
                     <ProjectModal
                         title={title}
-                        description={description}
-                        highlights={highlights}
+                        description={<MarkdownText>{description}</MarkdownText>}
+                        highlights={highlights?.map(
+                            ({ title, description }) => ({
+                                title,
+                                description: (
+                                    <MarkdownText>{description}</MarkdownText>
+                                ),
+                            })
+                        )}
                         demo={demo}
                         thumbnail={thumbnail}
                     >

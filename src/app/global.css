@@ -184,11 +184,31 @@
     }
 
     .filter-button {
-        @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-panel px-3.5 text-sm font-medium text-subtle transition-colors hover:bg-violet-tint hover:text-violet-ink;
+        @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full;
     }
 
-    .filter-button[aria-pressed='true'] {
+    .filter-button span {
+        @apply pointer-events-none inline-flex min-h-9 w-full items-center justify-center rounded-full border border-line bg-panel px-3 text-sm font-medium text-subtle transition-colors;
+    }
+
+    .filter-button:hover span {
+        @apply bg-violet-tint text-violet-ink;
+    }
+
+    .filter-button[aria-pressed='true'] span {
         @apply border-action bg-action text-on-action;
+    }
+
+    .markdown-text {
+        @apply space-y-2 text-sm leading-relaxed text-subtle;
+    }
+
+    .markdown-text strong {
+        @apply font-semibold text-violet-ink;
+    }
+
+    .markdown-text code {
+        @apply rounded bg-violet-tint px-1 text-violet-ink;
     }
 
     .chapter-button {

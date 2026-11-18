@@ -39,9 +39,7 @@ export default function ProjectModal({
                             )}
                             <section>
                                 <h3 className="mb-1 font-semibold">Overview</h3>
-                                <p className="text-sm leading-relaxed text-subtle">
-                                    {description}
-                                </p>
+                                {description}
                             </section>
                             {highlights?.length > 0 && (
                                 <div className="space-y-4 rounded-xl bg-canvas p-4">
@@ -51,9 +49,9 @@ export default function ProjectModal({
                                                 <h3 className="font-semibold">
                                                     {title}
                                                 </h3>
-                                                <p className="mt-1 text-sm leading-relaxed text-subtle">
+                                                <div className="mt-1">
                                                     {description}
-                                                </p>
+                                                </div>
                                             </section>
                                         )
                                     )}

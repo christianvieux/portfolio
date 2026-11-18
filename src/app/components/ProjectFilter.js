@@ -22,7 +22,7 @@ export default function ProjectFilter({ filters, entries }) {
                 >
                     Filter by technology
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-1.5 gap-y-0.5">
                     {filters.map(({ id, label }) => (
                         <button
                             key={id}
@@ -32,7 +32,7 @@ export default function ProjectFilter({ filters, entries }) {
                             onClick={() => setActiveFilter(id)}
                             className="filter-button"
                         >
-                            {label}
+                            <span>{label}</span>
                         </button>
                     ))}
                 </div>

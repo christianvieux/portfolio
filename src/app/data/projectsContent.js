@@ -7,7 +7,7 @@ export const projects = [
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083627/TrackFusionWeb_Thumbnail_ce0rsv.png',
         description:
-            'A music-sharing app for uploading, discovering, and streaming tracks.',
+            'A **music-sharing app** for uploading, discovering, and streaming tracks.',
         demo: {
             available: false,
             url: 'https://christianvieux-public-files.s3.us-east-1.amazonaws.com/videos/Demo_Video_trackfusionweb.mp4',
@@ -25,13 +25,15 @@ export const projects = [
         highlights: [
             {
                 title: 'Audio pipeline',
-                description:
-                    'I built a Next.js frontend and an Express API backed by PostgreSQL. Redis queues run audio work in the background, where Python and FFmpeg validate tracks and detect tempo and key. Files are stored privately in S3 and accessed through time-limited links.',
+                description: `I built the frontend with **Next.js and React** and the API with **Node.js and Express**.
+
+**PostgreSQL** stores application data, and **Redis queues** run audio jobs in the background. Python and FFmpeg validate tracks and detect tempo and key. Files are stored privately in S3 and accessed through time-limited links.`,
             },
             {
                 title: 'Infrastructure and delivery',
-                description:
-                    'I use Docker Compose for local development and Terraform to define AWS infrastructure, including EC2. GitHub Actions runs automated tests. The deployment workflow uses temporary AWS credentials (OIDC), Systems Manager, health checks, and rollback.',
+                description: `I use **Docker Compose** for local development and **Terraform** to define AWS infrastructure, including EC2.
+
+**GitHub Actions** runs automated tests. The deployment workflow uses temporary AWS credentials (OIDC), Systems Manager, health checks, and rollback.`,
             },
         ],
         links: [
@@ -68,7 +70,7 @@ export const projects = [
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748972079/Portfolio/ctyk94f2ctcgk6hzlfmq.jpg',
         description:
-            'Upload and manage files, then share them through links that expire.',
+            'Upload and manage files, then share them through **links that expire**.',
         contribution:
             'Built the Next.js interface and .NET API with AWS-backed storage.',
         links: [
@@ -96,7 +98,7 @@ export const projects = [
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748974579/Portfolio/km8uqjtm5kwy3bbpjo0v.jpg',
         description: 'Track books, manage reading lists, and share reviews.',
         contribution:
-            'Led AWS deployment and infrastructure setup on the backend team.',
+            'Led **AWS deployment and infrastructure setup** on the backend team.',
         links: [
             {
                 label: 'Live site',

@@ -7,7 +7,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "eslint ."
+        "lint": "oxlint"
     },
     "dependencies": {
         "@heroui/react": "^3.2.7",
@@ -25,13 +25,12 @@
     },
     "devDependencies": {
         "@tailwindcss/postcss": "^4.3.5",
-        "eslint": "^9.39.5",
-        "eslint-config-next": "16.4.6",
+        "oxlint": "^1.94.0",
         "prettier": "^3.10.1",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5"
     },
     "engines": {
-        "node": ">=20.19.0"
+        "node": "^20.19.0 || >=22.12.0"
     }
 }

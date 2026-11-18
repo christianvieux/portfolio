@@ -8,7 +8,7 @@ The site uses the Next.js App Router, React, JavaScript, and Tailwind CSS. HeroU
 
 ## Run it locally
 
-Use Node.js 22 or 24 LTS and npm. The package minimum is Node.js 20.19.
+Use Node.js 22.12 or newer on a supported LTS release and npm.
 
 ```bash
 npm ci
@@ -17,12 +17,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-| Command         | What it does                                           |
-| --------------- | ------------------------------------------------------ |
-| `npm run dev`   | Starts the development server.                         |
-| `npm run lint`  | Runs ESLint with the Next.js Core Web Vitals rules.    |
-| `npm run build` | Creates the production build.                          |
-| `npm start`     | Serves the production build after it has been created. |
+| Command         | What it does                                                 |
+| --------------- | ------------------------------------------------------------ |
+| `npm run dev`   | Starts the development server.                               |
+| `npm run lint`  | Lints with Oxlint's Next.js, React, and accessibility rules. |
+| `npm run build` | Creates the production build.                                |
+| `npm start`     | Serves the production build after it has been created.       |
 
 ## Where things live
 

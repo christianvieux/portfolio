@@ -1,0 +1,36 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["eslint", "import", "jsx-a11y", "nextjs", "react"],
+    "ignorePatterns": [".next/", "out/", "build/", "next-env.d.ts"],
+    "rules": {
+        "import/no-anonymous-default-export": "warn",
+        "jsx-a11y/alt-text": [
+            "warn",
+            { "elements": ["img"], "img": ["Image"] },
+        ],
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "nextjs/inline-script-id": "error",
+        "nextjs/no-assign-module-variable": "error",
+        "nextjs/no-document-import-in-page": "error",
+        "nextjs/no-duplicate-head": "error",
+        "nextjs/no-head-import-in-document": "error",
+        "nextjs/no-html-link-for-pages": "error",
+        "nextjs/no-script-component-in-head": "error",
+        "nextjs/no-sync-scripts": "error",
+        "react/exhaustive-deps": "warn",
+        "react/rules-of-hooks": "error",
+        "react/set-state-in-effect": "error",
+    },
+    "overrides": [
+        {
+            // This static Server Component computes the copyright year at build time.
+            "files": ["src/app/components/Footer.js"],
+            "rules": { "react/purity": "off" },
+        },
+        {
+            // Keep the existing preview assets and limit the caption exception to their player.
+            "files": ["src/app/components/GameProjectModal.js"],
+            "rules": { "jsx-a11y/media-has-caption": "off" },
+        },
+    ],
+}

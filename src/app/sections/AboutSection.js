@@ -7,7 +7,7 @@ export default function AboutSection() {
         <>
             <div
                 id="about"
-                className="section-spacing grid gap-7 border-t border-line md:grid-cols-[0.85fr_1.15fr] md:gap-12"
+                className="section-spacing grid gap-7 border-t border-line md:grid-cols-[0.9fr_1.1fr] md:gap-8 lg:gap-12"
             >
                 <section aria-labelledby="about-heading">
                     <h2 id="about-heading" className="section-title">
@@ -26,7 +26,7 @@ export default function AboutSection() {
                 <h2 id="journey-heading" className="section-title">
                     My path into software engineering
                 </h2>
-                <ol className="journey-list mt-5 grid gap-x-6 gap-y-5 md:grid-cols-4">
+                <ol className="journey-list mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
                     {careerJourney.map(({ label, title, description }) => (
                         <li key={title} className="journey-stop">
                             <p className="text-xs font-semibold text-violet-ink">

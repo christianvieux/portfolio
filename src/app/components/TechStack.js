@@ -5,7 +5,7 @@ export function TechnologyList({ items, label }) {
     return (
         <ul aria-label={label} className="flex flex-wrap gap-1.5">
             {items.map((id) => (
-                <li key={id}>
+                <li key={id} className="flex">
                     <Chip {...technologies[id]} />
                 </li>
             ))}
@@ -22,7 +22,7 @@ export default function TechStack() {
             <div className="mt-4 space-y-3.5">
                 {techStackData.map(({ title, items }) => (
                     <div key={title}>
-                        <h3 className="mb-1.5 text-sm font-semibold text-ink">
+                        <h3 className="mb-2 text-xs font-bold tracking-wide text-violet-ink uppercase">
                             {title}
                         </h3>
                         <TechnologyList items={items} />

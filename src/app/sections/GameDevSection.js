@@ -4,11 +4,18 @@ import { gameDevContent } from '../data/gameDevContent'
 
 export default function GameDevSection() {
     return (
-        <section id="gamedev" aria-label="Game development">
-            <details className="rounded-xl border border-line bg-panel">
+        <section
+            id="gamedev"
+            aria-labelledby="experience-heading"
+            className="border-t border-line"
+        >
+            <details>
                 <summary className="game-summary">
-                    <h2 className="flex items-center justify-between gap-3 text-lg font-semibold">
-                        Earlier game development
+                    <h2
+                        id="experience-heading"
+                        className="section-title flex items-center justify-between gap-3"
+                    >
+                        Additional experience
                         <ChevronDown
                             size={20}
                             aria-hidden="true"
@@ -16,7 +23,10 @@ export default function GameDevSection() {
                         />
                     </h2>
                 </summary>
-                <div className="border-t border-line p-4 sm:p-5">
+                <div className="pb-3">
+                    <h3 className="mb-1.5 text-lg font-semibold">
+                        Game development
+                    </h3>
                     <p className="mb-4 max-w-[65ch] text-sm leading-relaxed text-subtle">
                         {gameDevContent.description}
                     </p>

@@ -8,10 +8,10 @@ const variants = {
 export default function Chip({ label, icon: Icon, variant = 'frontend' }) {
     return (
         <span
-            className={`inline-flex min-h-6 items-center gap-1.5 border px-2 py-0.5 text-xs leading-snug font-medium ${variant === 'available' ? 'rounded-full' : 'rounded-md'} ${variants[variant]}`}
+            className={`inline-flex h-6 items-center gap-1.5 border px-2 text-xs leading-none font-medium whitespace-nowrap ${variant === 'available' ? 'rounded-full' : 'rounded-md'} ${variants[variant]}`}
         >
             {Icon && (
-                <span className="grid size-4 shrink-0 place-items-center rounded-[3px] bg-white text-neutral-800">
+                <span className="grid size-[15px] shrink-0 place-items-center rounded-[3px] bg-white text-neutral-800">
                     <Icon className="size-3" aria-hidden="true" />
                 </span>
             )}
@@ -21,7 +21,7 @@ export default function Chip({ label, icon: Icon, variant = 'frontend' }) {
                     className="size-1.5 shrink-0 rounded-full bg-current"
                 />
             )}
-            {label}
+            <span>{label}</span>
         </span>
     )
 }

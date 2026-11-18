@@ -21,11 +21,11 @@ export default function NavSection() {
                     CV
                 </a>
                 <div className="flex items-center gap-1 sm:gap-4">
-                    <a className="nav-link" href="#projects">
-                        Work
-                    </a>
                     <a className="nav-link" href="#about">
                         About
+                    </a>
+                    <a className="nav-link" href="#projects">
+                        Work
                     </a>
                     <DarkModeSwitch />
                 </div>

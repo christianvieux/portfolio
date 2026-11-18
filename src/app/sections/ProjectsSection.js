@@ -12,7 +12,6 @@ export default function ProjectsSection() {
     const entries = projects.map((project) => ({
         id: project.id,
         filters: project.tech,
-        featured: project.featured,
         card: <ProjectCard project={project} />,
     }))
 

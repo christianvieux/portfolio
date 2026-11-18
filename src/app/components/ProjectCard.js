@@ -19,40 +19,28 @@ export default function ProjectCard({ project }) {
     return (
         <article
             aria-labelledby={`${id}-title`}
-            className={`project-card h-full min-w-0 overflow-hidden rounded-2xl border bg-panel ${featured ? 'project-featured border-violet-line' : 'border-line'}`}
+            className={`project-card h-full min-w-0 overflow-hidden rounded-xl border bg-panel ${featured ? 'border-violet-line' : 'border-line'}`}
         >
             <div className="project-image">
                 <Image
                     src={thumbnail}
                     alt={`${title} application screenshot`}
                     fill
-                    sizes={
-                        featured
-                            ? '(min-width: 1160px) 480px, (min-width: 900px) 45vw, 100vw'
-                            : '(min-width: 1160px) 540px, (min-width: 640px) 50vw, 100vw'
-                    }
-                    className={
-                        featured ? 'object-contain' : 'object-cover object-top'
-                    }
+                    sizes="(min-width: 1024px) 330px, (min-width: 768px) 352px, (min-width: 640px) 46vw, (min-width: 400px) 352px, calc(100vw - 2rem)"
+                    className="object-contain"
                 />
             </div>
-            <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-6">
+            <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
                 <p className="mb-1.5 text-xs font-semibold text-violet-ink">
                     {featured ? `Featured project · ${context}` : context}
                 </p>
                 <h3
                     id={`${id}-title`}
-                    className={
-                        featured
-                            ? 'text-2xl font-bold tracking-tight sm:text-3xl'
-                            : 'text-xl font-bold tracking-tight'
-                    }
+                    className="text-xl leading-tight font-bold tracking-tight"
                 >
                     {title}
                 </h3>
-                <p
-                    className={`mt-2 text-sm leading-relaxed ${featured ? 'font-medium text-ink' : 'text-subtle'}`}
-                >
+                <p className="mt-2 text-sm leading-relaxed text-subtle">
                     {description}
                 </p>
                 {contribution && (
@@ -61,24 +49,29 @@ export default function ProjectCard({ project }) {
                     </p>
                 )}
                 {highlights && (
-                    <dl className="mt-4 space-y-3 border-t border-line pt-3 text-sm leading-relaxed">
-                        {highlights.map(
-                            ({ title: label, description: detail }) => (
-                                <div key={label}>
-                                    <dt className="font-semibold text-ink">
-                                        {label}
-                                    </dt>
-                                    <dd className="mt-0.5 text-subtle">
-                                        {detail}
-                                    </dd>
-                                </div>
-                            )
-                        )}
-                    </dl>
+                    <details className="mt-1.5 text-sm">
+                        <summary className="w-fit cursor-pointer rounded-sm py-1 font-semibold text-violet-ink hover:underline">
+                            Engineering details
+                        </summary>
+                        <dl className="mt-1 space-y-2 leading-relaxed">
+                            {highlights.map(
+                                ({ title: label, description: detail }) => (
+                                    <div key={label}>
+                                        <dt className="font-semibold text-ink">
+                                            {label}
+                                        </dt>
+                                        <dd className="mt-0.5 text-subtle">
+                                            {detail}
+                                        </dd>
+                                    </div>
+                                )
+                            )}
+                        </dl>
+                    </details>
                 )}
-                <div className="mt-auto pt-4">
+                <div className="mt-auto pt-3">
                     <TechnologyList items={tech} label="Technologies" />
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-0.5 border-t border-line pt-1.5">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-3 border-t border-line pt-1">
                         {links.map(({ label, url, type }) => {
                             const Icon = type === 'live' ? ArrowUpRight : Code
                             return (

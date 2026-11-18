@@ -5,7 +5,7 @@ export default function GameDevCard({ project }) {
     const { title, period, role, description, thumbnail, attachments } = project
 
     return (
-        <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-line">
+        <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-panel">
             <div className="relative aspect-video border-b border-line bg-canvas">
                 <Image
                     src={thumbnail}
@@ -19,7 +19,7 @@ export default function GameDevCard({ project }) {
                 <p className="text-xs font-semibold text-violet-ink">
                     {role} · {period}
                 </p>
-                <h3 className="mt-1 text-base font-bold">{title}</h3>
+                <h4 className="mt-1 text-base font-bold">{title}</h4>
                 <p className="mt-1.5 mb-3 text-sm leading-relaxed text-subtle">
                     {description}
                 </p>

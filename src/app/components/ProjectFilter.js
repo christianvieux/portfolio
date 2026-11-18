@@ -34,14 +34,12 @@ export default function ProjectFilter({ filters, entries }) {
             </p>
             <div
                 id="project-grid"
-                className="col-span-full grid gap-4 sm:grid-cols-2 lg:gap-5"
+                className="project-grid col-span-full grid gap-4"
             >
-                {entries.map(({ id, filters, featured, card }) => (
+                {entries.map(({ id, filters, card }) => (
                     <div
                         key={id}
-                        className={
-                            featured ? 'min-w-0 sm:col-span-2' : 'min-w-0'
-                        }
+                        className="min-w-0"
                         hidden={
                             activeFilter !== 'all' &&
                             !filters.includes(activeFilter)

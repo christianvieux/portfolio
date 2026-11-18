@@ -15,8 +15,8 @@ export default function Page() {
                 className="page-width pt-8 pb-10 sm:pt-11 sm:pb-14"
             >
                 <HeroSection />
-                <ProjectsSection />
                 <AboutSection />
+                <ProjectsSection />
                 <GameDevSection />
             </main>
             <Footer />

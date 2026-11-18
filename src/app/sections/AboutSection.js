@@ -45,10 +45,10 @@ export default function AboutSection() {
                                         {icon.src ? (
                                             <Image
                                                 src={icon.src}
-                                                width={20}
-                                                height={20}
+                                                width={icon.size ?? 20}
+                                                height={icon.size ?? 20}
                                                 alt={icon.label}
-                                                className="size-5 object-contain"
+                                                className="object-contain"
                                             />
                                         ) : (
                                             <icon.Icon
@@ -64,7 +64,7 @@ export default function AboutSection() {
                                     {title}
                                 </h3>
                                 <div className="max-w-prose text-sm leading-relaxed text-subtle">
-                                    <p>{description}</p>
+                                    <MarkdownText>{description}</MarkdownText>
                                     {certification && (
                                         <p className="mt-2">
                                             Currently studying for{' '}

@@ -22,7 +22,7 @@ export default function ProjectsSection() {
             className="section-spacing grid items-center gap-y-4 border-t border-line sm:grid-cols-[1fr_auto] sm:gap-x-4"
         >
             <h2 id="projects-heading" className="section-title">
-                Selected projects
+                Projects
             </h2>
             <ProjectFilter filters={filters} entries={entries} />
         </section>

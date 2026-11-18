@@ -13,13 +13,15 @@ export default function GameDevSection() {
                 <summary className="game-summary">
                     <h2
                         id="experience-heading"
-                        className="section-title flex items-center justify-between gap-3"
+                        className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 text-base font-semibold sm:text-lg"
                     >
-                        Additional experience
+                        <span className="col-start-2">
+                            Additional Experience
+                        </span>
                         <ChevronDown
-                            size={20}
+                            size={16}
                             aria-hidden="true"
-                            className="shrink-0 text-violet-ink"
+                            className="text-violet-ink"
                         />
                     </h2>
                 </summary>

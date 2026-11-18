@@ -1,30 +1,29 @@
-export const aboutContent = `I enjoy building applications that are easy to use and figuring out what makes them work behind the scenes. My projects have taken me from React interfaces and APIs to databases, background jobs, and AWS deployments.
+export const aboutContent = `I enjoy building applications that are easy to use and figuring out what makes them work behind the scenes. My projects have taken me from React interfaces and APIs to databases, background jobs, and **AWS deployments**.
 
-I’m looking for a software engineering role where I can contribute to full-stack projects and grow in backend and cloud development.`
+I’m looking for a software engineering role where I can contribute to **full-stack projects** and grow in **backend and cloud development**.`
 
 export const careerJourney = [
     {
         label: 'Around 2014',
-        title: 'Started making games',
-        description:
-            'Learned to program by building Roblox games, scripting movement, and bringing characters to life.',
+        title: 'Started programming',
+        description: 'I learned to code by making games on Roblox.',
     },
     {
-        label: 'Web development',
-        title: 'Trained in software engineering',
+        label: '2022–2023',
+        title: 'Brought game characters to life',
         description:
-            'Moved into web development and completed General Assembly’s Software Engineering Bootcamp.',
+            'I scripted character movement in Lua and animated creatures for Roblox games.',
     },
     {
-        label: 'Full-stack projects',
-        title: 'Built and deployed web apps',
+        label: 'May 2025',
+        title: 'Completed software engineering bootcamp',
         description:
-            'Worked on solo and team projects and took on AWS deployments for the applications I helped build.',
+            'At General Assembly, I built full-stack web apps on my own and with a team.',
     },
     {
-        label: 'Now',
-        title: 'Deepening my backend skills',
+        label: '2026 · Now',
+        title: 'Building on TrackFusionWeb',
         description:
-            'I’m using TrackFusionWeb to learn more about background jobs, infrastructure automation, and deployment testing.',
+            'I use Docker for local development, define AWS infrastructure with Terraform, and automate deployments.',
     },
 ]

@@ -11,9 +11,9 @@ export default function AboutSection() {
             >
                 <section aria-labelledby="about-heading">
                     <h2 id="about-heading" className="section-title">
-                        About me
+                        About Me
                     </h2>
-                    <div className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed text-subtle">
+                    <div className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed text-subtle [&_strong]:font-semibold [&_strong]:text-ink">
                         <ReactMarkdown>{aboutContent}</ReactMarkdown>
                     </div>
                 </section>
@@ -24,12 +24,12 @@ export default function AboutSection() {
                 className="section-spacing"
             >
                 <h2 id="journey-heading" className="section-title">
-                    My path into software engineering
+                    My Journey
                 </h2>
                 <ol className="journey-list mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
                     {careerJourney.map(({ label, title, description }) => (
                         <li key={title} className="journey-stop">
-                            <p className="text-xs font-semibold text-violet-ink">
+                            <p className="text-sm font-semibold text-violet-ink tabular-nums">
                                 {label}
                             </p>
                             <h3 className="mt-1 text-base leading-snug font-semibold">

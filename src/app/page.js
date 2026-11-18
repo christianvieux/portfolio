@@ -5,6 +5,9 @@ import HeroSection from './sections/HeroSection'
 import NavSection from './sections/NavSection'
 import ProjectsSection from './sections/ProjectsSection'
 
+// Refresh the prerendered copyright year on long-lived deployments.
+export const revalidate = 86400
+
 export default function Page() {
     return (
         <>

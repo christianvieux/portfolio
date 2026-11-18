@@ -13,21 +13,29 @@ export default function ProjectFilter({ filters, entries }) {
         <>
             <div
                 role="group"
-                aria-label="Filter projects by technology"
-                className="flex flex-wrap gap-2"
+                aria-labelledby="project-filter-label"
+                className="flex flex-col items-start gap-1.5 lg:flex-row lg:items-center lg:gap-3"
             >
-                {filters.map(({ id, label }) => (
-                    <button
-                        key={id}
-                        type="button"
-                        aria-pressed={activeFilter === id}
-                        aria-controls="project-grid"
-                        onClick={() => setActiveFilter(id)}
-                        className="filter-button"
-                    >
-                        {label}
-                    </button>
-                ))}
+                <span
+                    id="project-filter-label"
+                    className="text-xs font-medium text-subtle"
+                >
+                    Filter by technology
+                </span>
+                <div className="flex flex-wrap gap-2">
+                    {filters.map(({ id, label }) => (
+                        <button
+                            key={id}
+                            type="button"
+                            aria-pressed={activeFilter === id}
+                            aria-controls="project-grid"
+                            onClick={() => setActiveFilter(id)}
+                            className="filter-button"
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
             </div>
             <p className="sr-only" role="status">
                 {visibleCount} projects shown

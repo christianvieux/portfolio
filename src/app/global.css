@@ -80,6 +80,12 @@
         scroll-padding-top: 4.75rem;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
     body {
         @apply bg-canvas font-sans text-ink antialiased;
     }
@@ -170,7 +176,7 @@
     }
 
     .filter-button[aria-pressed='true'] {
-        @apply border-violet-line bg-violet-tint font-semibold text-violet-ink;
+        @apply border-action bg-action font-semibold text-on-action underline decoration-2 underline-offset-4;
     }
 
     .project-card {
@@ -218,7 +224,7 @@
     }
 
     .game-summary {
-        @apply cursor-pointer list-none rounded-sm py-5 hover:text-violet-ink;
+        @apply cursor-pointer list-none rounded-sm py-4 text-subtle hover:text-violet-ink;
     }
 
     .game-summary::-webkit-details-marker {

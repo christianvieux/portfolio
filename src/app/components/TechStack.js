@@ -17,7 +17,7 @@ export default function TechStack() {
     return (
         <section aria-labelledby="tech-stack-heading" className="min-w-0">
             <h2 id="tech-stack-heading" className="section-title">
-                Tech stack
+                Tech Stack
             </h2>
             <div className="mt-4 space-y-3.5">
                 {techStackData.map(({ title, items }) => (

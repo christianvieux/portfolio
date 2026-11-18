@@ -7,7 +7,7 @@ export default function GameDevSection() {
         <section
             id="gamedev"
             aria-labelledby="experience-heading"
-            className="border-t border-line"
+            className="mt-3 border-t border-line"
         >
             <details>
                 <summary className="game-summary">

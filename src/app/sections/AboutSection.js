@@ -13,7 +13,7 @@ export default function AboutSection() {
                     <h2 id="about-heading" className="section-title">
                         About Me
                     </h2>
-                    <div className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed text-subtle [&_strong]:font-semibold [&_strong]:text-ink">
+                    <div className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed text-subtle [&_strong]:font-semibold [&_strong]:text-violet-ink">
                         <ReactMarkdown>{aboutContent}</ReactMarkdown>
                     </div>
                 </section>

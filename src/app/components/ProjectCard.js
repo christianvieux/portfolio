@@ -1,5 +1,7 @@
 import Image from 'next/image'
-import { ArrowUpRight, Code } from 'lucide-react'
+import { ArrowUpRight, Code, Star } from 'lucide-react'
+import Chip from './Chip'
+import ProjectModal from './ProjectModal'
 import { TechnologyList } from './TechStack'
 
 export default function ProjectCard({ project }) {
@@ -12,6 +14,7 @@ export default function ProjectCard({ project }) {
         description,
         contribution,
         highlights,
+        demo,
         tech,
         links,
     } = project
@@ -31,9 +34,12 @@ export default function ProjectCard({ project }) {
                 />
             </div>
             <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
-                <p className="mb-1.5 text-xs font-semibold text-violet-ink">
-                    {featured ? `Featured project · ${context}` : context}
-                </p>
+                <div className="mb-1.5 flex min-h-6 flex-wrap items-center gap-2 text-xs font-medium text-subtle">
+                    {featured && (
+                        <Chip variant="featured" label="Featured" icon={Star} />
+                    )}
+                    {context}
+                </div>
                 <h3
                     id={`${id}-title`}
                     className="text-xl leading-tight font-bold tracking-tight"
@@ -48,26 +54,14 @@ export default function ProjectCard({ project }) {
                         {contribution}
                     </p>
                 )}
-                {highlights && (
-                    <details className="mt-1.5 text-sm">
-                        <summary className="w-fit cursor-pointer rounded-sm py-1 font-semibold text-violet-ink hover:underline">
-                            Engineering details
-                        </summary>
-                        <dl className="mt-1 space-y-2 leading-relaxed">
-                            {highlights.map(
-                                ({ title: label, description: detail }) => (
-                                    <div key={label}>
-                                        <dt className="font-semibold text-ink">
-                                            {label}
-                                        </dt>
-                                        <dd className="mt-0.5 text-subtle">
-                                            {detail}
-                                        </dd>
-                                    </div>
-                                )
-                            )}
-                        </dl>
-                    </details>
+                {(highlights?.length > 0 || demo?.url) && (
+                    <ProjectModal
+                        title={title}
+                        description={description}
+                        highlights={highlights}
+                        demo={demo}
+                        thumbnail={thumbnail}
+                    />
                 )}
                 <div className="mt-auto pt-3">
                     <TechnologyList items={tech} label="Technologies" />

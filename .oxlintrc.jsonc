@@ -28,8 +28,11 @@
             "rules": { "react/purity": "off" },
         },
         {
-            // Keep the existing preview assets and limit the caption exception to their player.
-            "files": ["src/app/components/GameProjectModal.js"],
+            // The original videos have no caption files. Walkthroughs render a track when supplied.
+            "files": [
+                "src/app/components/GameProjectModal.js",
+                "src/app/components/VideoPlayerWithTimestamps.js",
+            ],
             "rules": { "jsx-a11y/media-has-caption": "off" },
         },
     ],

@@ -4,10 +4,10 @@ import { useState } from 'react'
 
 export default function ProjectFilter({ filters, entries }) {
     const [activeFilter, setActiveFilter] = useState('all')
-    const visibleCount = entries.filter(
+    const visibleEntries = entries.filter(
         ({ filters }) =>
             activeFilter === 'all' || filters.includes(activeFilter)
-    ).length
+    )
 
     return (
         <>
@@ -38,21 +38,14 @@ export default function ProjectFilter({ filters, entries }) {
                 </div>
             </div>
             <p className="sr-only" role="status">
-                {visibleCount} projects shown
+                {visibleEntries.length} projects shown
             </p>
             <div
                 id="project-grid"
                 className="project-grid col-span-full grid gap-4"
             >
-                {entries.map(({ id, filters, card }) => (
-                    <div
-                        key={id}
-                        className="min-w-0"
-                        hidden={
-                            activeFilter !== 'all' &&
-                            !filters.includes(activeFilter)
-                        }
-                    >
+                {visibleEntries.map(({ id, card }) => (
+                    <div key={id} className="min-w-0">
                         {card}
                     </div>
                 ))}

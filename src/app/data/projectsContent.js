@@ -8,6 +8,19 @@ export const projects = [
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083627/TrackFusionWeb_Thumbnail_ce0rsv.png',
         description:
             'A music-sharing app for uploading, discovering, and streaming tracks.',
+        demo: {
+            url: 'https://christianvieux-public-files.s3.us-east-1.amazonaws.com/videos/Demo_Video_trackfusionweb.mp4',
+            timestamps: [
+                { time: '00:00', label: 'Project Overview and Tech Stack' },
+                { time: '01:18', label: 'Homepage and Navigation' },
+                { time: '02:00', label: 'Account Creation Process' },
+                { time: '03:03', label: 'Feed Page and Track Listing' },
+                { time: '04:04', label: 'Queue System and Playback Controls' },
+                { time: '05:16', label: 'Track Filtering and Search' },
+                { time: '06:39', label: 'Track Upload Demonstration' },
+                { time: '08:28', label: 'Account Settings and Wrap up' },
+            ],
+        },
         highlights: [
             {
                 title: 'Audio pipeline',
@@ -27,11 +40,11 @@ export const projects = [
                 type: 'live',
             },
             {
-                label: 'Frontend code',
+                label: 'App Code',
                 url: 'https://github.com/christianvieux/trackfusionweb-app',
             },
             {
-                label: 'API code',
+                label: 'API Code',
                 url: 'https://github.com/christianvieux/trackfusionweb-api',
             },
         ],
@@ -64,11 +77,11 @@ export const projects = [
                 type: 'live',
             },
             {
-                label: 'Frontend code',
+                label: 'App Code',
                 url: 'https://github.com/christianvieux/file-sharing-frontend',
             },
             {
-                label: 'API code',
+                label: 'API Code',
                 url: 'https://github.com/christianvieux/file-sharing-api',
             },
         ],
@@ -90,11 +103,11 @@ export const projects = [
                 type: 'live',
             },
             {
-                label: 'Frontend code',
+                label: 'App Code',
                 url: 'https://github.com/zackaryoconnor/Reading-Tracker-Front-End',
             },
             {
-                label: 'API code',
+                label: 'API Code',
                 url: 'https://github.com/ajungers-ga/unit-4-collaboration-project-BackEnd',
             },
         ],
@@ -117,11 +130,11 @@ export const projects = [
                 type: 'live',
             },
             {
-                label: 'Frontend code',
+                label: 'App Code',
                 url: 'https://github.com/zackaryoconnor/Famous-Quotes',
             },
             {
-                label: 'API code',
+                label: 'API Code',
                 url: 'https://github.com/Cwan7/famous-quotes-api',
             },
         ],
@@ -144,7 +157,7 @@ export const projects = [
                 type: 'live',
             },
             {
-                label: 'Source code',
+                label: 'Source Code',
                 url: 'https://github.com/christianvieux/GA_Project_2_Recipe',
             },
         ],

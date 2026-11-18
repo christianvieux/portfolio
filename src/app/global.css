@@ -176,7 +176,7 @@
     }
 
     .filter-button[aria-pressed='true'] {
-        @apply border-action bg-action font-semibold text-on-action underline decoration-2 underline-offset-4;
+        @apply border-action bg-action text-on-action;
     }
 
     .project-card {

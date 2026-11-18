@@ -19,8 +19,12 @@ export default function Page() {
             >
                 <HeroSection />
                 <AboutSection />
-                <ProjectsSection />
-                <GameDevSection />
+                {/* Keep the Work anchor reachable when filtering removes a row.
+                    The sticky header and footer occupy the rest of the viewport. */}
+                <div className="min-h-[calc(100svh-8rem)]">
+                    <ProjectsSection />
+                    <GameDevSection />
+                </div>
             </main>
             <Footer />
         </>

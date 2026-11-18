@@ -3,9 +3,12 @@ import ProjectFilter from '../components/ProjectFilter'
 import { projects } from '../data/projectsContent'
 import { technologies } from '../data/techStack'
 
+const usedTechnologies = new Set(projects.flatMap((project) => project.tech))
 const filters = [
     { id: 'all', label: 'All projects' },
-    ...['node', 'aws'].map((id) => ({ id, label: technologies[id].label })),
+    ...Object.entries(technologies)
+        .filter(([id, tech]) => tech.projectFilter && usedTechnologies.has(id))
+        .map(([id, tech]) => ({ id, label: tech.label })),
 ]
 
 export default function ProjectsSection() {

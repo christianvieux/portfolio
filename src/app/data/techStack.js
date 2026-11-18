@@ -32,7 +32,12 @@ export const technologies = {
         variant: 'frontend',
     },
     bootstrap: { label: 'Bootstrap', icon: BootstrapIcon, variant: 'frontend' },
-    node: { label: 'Node.js', icon: NodeIcon, variant: 'backend' },
+    node: {
+        label: 'Node.js',
+        icon: NodeIcon,
+        variant: 'backend',
+        projectFilter: true,
+    },
     express: { label: 'Express', icon: ExpressIcon, variant: 'backend' },
     postgres: {
         label: 'PostgreSQL',
@@ -45,7 +50,7 @@ export const technologies = {
     dotnet: { label: '.NET Core', icon: DotNetIcon, variant: 'backend' },
     django: { label: 'Django', icon: DjangoIcon, variant: 'backend' },
     mongo: { label: 'MongoDB', icon: MongoDBIcon, variant: 'backend' },
-    aws: { label: 'AWS', icon: AWSIcon, variant: 'cloud' },
+    aws: { label: 'AWS', icon: AWSIcon, variant: 'cloud', projectFilter: true },
     docker: { label: 'Docker', icon: DockerIcon, variant: 'cloud' },
     terraform: { label: 'Terraform', icon: Boxes, variant: 'cloud' },
     git: { label: 'Git', icon: GitIcon, variant: 'cloud' },

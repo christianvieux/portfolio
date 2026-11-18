@@ -10,6 +10,7 @@ export default function ProjectModal({
     highlights,
     demo,
     thumbnail,
+    children,
 }) {
     return (
         <Modal>
@@ -18,7 +19,7 @@ export default function ProjectModal({
             </Button>
             <Modal.Backdrop>
                 <Modal.Container size="lg" placement="center" scroll="inside">
-                    <Modal.Dialog className="border border-line bg-panel text-ink">
+                    <Modal.Dialog className="border-2 border-violet-line bg-panel text-ink">
                         <Modal.Header className="pr-12">
                             <Modal.Heading className="text-xl font-bold text-ink">
                                 {title}
@@ -28,24 +29,43 @@ export default function ProjectModal({
                             aria-label="Close engineering details"
                             className="size-9 cursor-pointer bg-violet-tint text-violet-ink hover:bg-violet-tint hover:text-ink"
                         />
-                        <Modal.Body className="space-y-4 pb-5 text-ink">
-                            <p className="text-sm leading-relaxed text-subtle">
-                                {description}
-                            </p>
-                            {highlights?.map(({ title, description }) => (
-                                <section key={title}>
-                                    <h3 className="font-semibold">{title}</h3>
-                                    <p className="mt-1 text-sm leading-relaxed text-subtle">
-                                        {description}
-                                    </p>
-                                </section>
-                            ))}
+                        <Modal.Body className="space-y-5 pb-5 text-ink">
                             {demo?.url && (
                                 <VideoPlayerWithTimestamps
                                     demo={demo}
                                     title={title}
                                     thumbnail={thumbnail}
                                 />
+                            )}
+                            <section>
+                                <h3 className="mb-1 font-semibold">Overview</h3>
+                                <p className="text-sm leading-relaxed text-subtle">
+                                    {description}
+                                </p>
+                            </section>
+                            {highlights?.length > 0 && (
+                                <div className="space-y-4 rounded-xl bg-canvas p-4">
+                                    {highlights.map(
+                                        ({ title, description }) => (
+                                            <section key={title}>
+                                                <h3 className="font-semibold">
+                                                    {title}
+                                                </h3>
+                                                <p className="mt-1 text-sm leading-relaxed text-subtle">
+                                                    {description}
+                                                </p>
+                                            </section>
+                                        )
+                                    )}
+                                </div>
+                            )}
+                            {children && (
+                                <section>
+                                    <h3 className="mb-2 font-semibold">
+                                        Technologies
+                                    </h3>
+                                    {children}
+                                </section>
                             )}
                         </Modal.Body>
                     </Modal.Dialog>

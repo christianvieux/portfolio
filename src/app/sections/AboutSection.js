@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import ReactMarkdown from 'react-markdown'
 import TechStack from '../components/TechStack'
 import { aboutContent, careerJourney } from '../data/aboutContent'
@@ -27,19 +28,30 @@ export default function AboutSection() {
                     My Journey
                 </h2>
                 <ol className="journey-list mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {careerJourney.map(({ label, title, description }) => (
-                        <li key={title} className="journey-stop">
-                            <p className="text-sm font-semibold text-violet-ink tabular-nums">
-                                {label}
-                            </p>
-                            <h3 className="mt-1 text-base leading-snug font-semibold">
-                                {title}
-                            </h3>
-                            <p className="mt-1.5 text-sm leading-relaxed text-subtle">
-                                {description}
-                            </p>
-                        </li>
-                    ))}
+                    {careerJourney.map(
+                        ({ label, title, description, logo }) => (
+                            <li key={title} className="journey-stop">
+                                <p className="flex items-center gap-1.5 text-sm font-semibold text-violet-ink tabular-nums">
+                                    {label}
+                                    {logo && (
+                                        <Image
+                                            src={logo}
+                                            width={18}
+                                            height={18}
+                                            alt=""
+                                            className="shrink-0"
+                                        />
+                                    )}
+                                </p>
+                                <h3 className="mt-1 text-base leading-snug font-semibold">
+                                    {title}
+                                </h3>
+                                <p className="mt-1.5 text-sm leading-relaxed text-subtle">
+                                    {description}
+                                </p>
+                            </li>
+                        )
+                    )}
                 </ol>
             </section>
         </>

@@ -10,11 +10,10 @@ const geistSans = localFont({
 })
 
 const title = `${heroContent.name} | ${heroContent.title}`
-const description =
-    'Christian Vieux builds full-stack web apps, backend systems, and AWS infrastructure. Browse selected projects and get in touch.'
+const { description, siteUrl } = heroContent
 
 export const metadata = {
-    metadataBase: new URL('https://www.christianvieuxdev.com'),
+    metadataBase: new URL(siteUrl),
     title,
     description,
     alternates: { canonical: '/' },

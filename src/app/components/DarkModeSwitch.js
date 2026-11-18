@@ -23,7 +23,7 @@ export default function DarkModeSwitch() {
     return (
         <button
             type="button"
-            className="theme-button grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-panel text-violet-ink hover:border-violet-ink"
+            className="theme-button grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-panel text-violet-ink transition-colors hover:bg-violet-tint"
             onClick={toggleTheme}
         >
             <span className="theme-when-light">

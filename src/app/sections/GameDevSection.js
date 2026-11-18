@@ -9,7 +9,7 @@ export default function GameDevSection() {
             aria-labelledby="experience-heading"
             className="mt-3 border-t border-line"
         >
-            <details>
+            <details className="game-experience">
                 <summary className="game-summary">
                     <h2
                         id="experience-heading"
@@ -25,20 +25,22 @@ export default function GameDevSection() {
                         />
                     </h2>
                 </summary>
-                <div className="pb-3">
-                    <h3 className="mb-1.5 text-lg font-semibold">
-                        Game development
-                    </h3>
-                    <p className="mb-4 max-w-[65ch] text-sm leading-relaxed text-subtle">
-                        {gameDevContent.description}
-                    </p>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {gameDevContent.projects.map((project) => (
-                            <GameDevCard
-                                key={project.title}
-                                project={project}
-                            />
-                        ))}
+                <div className="min-h-0 overflow-clip">
+                    <div className="pb-3">
+                        <h3 className="mb-1.5 text-lg font-semibold">
+                            Game development
+                        </h3>
+                        <p className="mb-4 max-w-[65ch] text-sm leading-relaxed text-subtle">
+                            {gameDevContent.description}
+                        </p>
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            {gameDevContent.projects.map((project) => (
+                                <GameDevCard
+                                    key={project.title}
+                                    project={project}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </details>

@@ -1,3 +1,4 @@
+import { CirclePlay } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 function seconds(time) {
@@ -29,10 +30,10 @@ export default function VideoPlayerWithTimestamps({ demo, title, thumbnail }) {
     }
 
     return (
-        <section className="border-t border-line pt-4">
+        <section>
             <h3 className="mb-2 font-semibold">Project walkthrough</h3>
             {failed ? (
-                <div>
+                <div className="rounded-xl bg-canvas px-4 py-3">
                     <p role="status" className="text-sm text-subtle">
                         The walkthrough video is currently unavailable.
                     </p>
@@ -54,7 +55,7 @@ export default function VideoPlayerWithTimestamps({ demo, title, thumbnail }) {
                         playsInline
                         preload="metadata"
                         aria-label={`${title} walkthrough`}
-                        className="aspect-video max-h-[45dvh] w-full rounded-lg bg-black object-contain"
+                        className="aspect-video max-h-[45dvh] w-full rounded-xl bg-black object-contain"
                         onLoadedMetadata={() => {
                             setReady(true)
                             updateChapter()
@@ -79,7 +80,7 @@ export default function VideoPlayerWithTimestamps({ demo, title, thumbnail }) {
                     {timestamps.length > 0 && (
                         <ol
                             aria-label="Video chapters"
-                            className="mt-2 grid gap-1 sm:grid-cols-2"
+                            className="chapter-list mt-2 rounded-xl bg-canvas p-1.5"
                         >
                             {timestamps.map(({ time, label }) => (
                                 <li key={time}>
@@ -92,12 +93,17 @@ export default function VideoPlayerWithTimestamps({ demo, title, thumbnail }) {
                                                 : undefined
                                         }
                                         onClick={() => playChapter(time)}
-                                        className="flex min-h-10 w-full cursor-pointer items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm text-subtle hover:bg-violet-tint disabled:cursor-default aria-current:bg-violet-tint aria-current:text-violet-ink"
+                                        className="chapter-button group"
                                     >
-                                        <span className="font-semibold tabular-nums">
+                                        <span className="font-mono text-xs font-semibold tabular-nums">
                                             {time}
                                         </span>
-                                        {label}
+                                        <span>{label}</span>
+                                        <CirclePlay
+                                            size={16}
+                                            aria-hidden="true"
+                                            className="ml-auto shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=time]:opacity-100"
+                                        />
                                     </button>
                                 </li>
                             ))}

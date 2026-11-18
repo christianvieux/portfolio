@@ -105,6 +105,18 @@
     }
 }
 
+@utility technology-link {
+    @apply transition-colors;
+
+    &:hover {
+        background-color: color-mix(
+            in srgb,
+            currentColor 12%,
+            var(--portfolio-panel)
+        );
+    }
+}
+
 @layer components {
     .page-width {
         width: min(100% - clamp(2rem, 6vw, 5rem), 64rem);
@@ -139,7 +151,7 @@
     }
 
     .action {
-        @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold min-[380px]:gap-2 min-[380px]:px-3.5 sm:px-4;
+        @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-2.5 text-sm font-semibold transition-colors min-[380px]:gap-2 min-[380px]:px-3.5 sm:px-4;
     }
 
     .action-primary {
@@ -155,7 +167,7 @@
     }
 
     .action-secondary {
-        @apply border-line bg-panel text-ink hover:border-violet-ink hover:text-violet-ink;
+        @apply border-line bg-panel text-ink hover:bg-violet-tint hover:text-violet-ink;
     }
 
     .section-title {
@@ -172,11 +184,29 @@
     }
 
     .filter-button {
-        @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-panel px-3.5 text-sm font-medium text-subtle hover:border-violet-ink hover:text-violet-ink;
+        @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-panel px-3.5 text-sm font-medium text-subtle transition-colors hover:bg-violet-tint hover:text-violet-ink;
     }
 
     .filter-button[aria-pressed='true'] {
         @apply border-action bg-action text-on-action;
+    }
+
+    .chapter-button {
+        @apply relative flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-subtle hover:bg-violet-tint disabled:cursor-default aria-[current=time]:bg-violet-tint aria-[current=time]:text-violet-ink;
+    }
+
+    .chapter-button::before {
+        @apply relative z-1 size-2 shrink-0 rounded-full bg-violet-line;
+        content: '';
+    }
+
+    .chapter-button[aria-current]::before {
+        @apply bg-action;
+    }
+
+    .chapter-list li:not(:last-child) .chapter-button::after {
+        @apply absolute top-1/2 left-[0.84375rem] h-full w-px bg-violet-line;
+        content: '';
     }
 
     .project-card {
@@ -225,6 +255,27 @@
 
     .game-summary {
         @apply cursor-pointer list-none rounded-sm py-4 text-subtle hover:text-violet-ink;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .game-experience::details-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            content-visibility: visible;
+            visibility: hidden;
+            transition:
+                grid-template-rows 220ms ease,
+                visibility 220ms;
+        }
+
+        .game-experience[open]::details-content {
+            grid-template-rows: 1fr;
+            visibility: visible;
+        }
+
+        .game-summary svg {
+            transition: transform 220ms ease;
+        }
     }
 
     .game-summary::-webkit-details-marker {

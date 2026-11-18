@@ -16,6 +16,7 @@ export const careerJourney = [
     },
     {
         label: 'May 2025',
+        logo: '/general-assembly.png',
         title: 'Completed software engineering bootcamp',
         description:
             'At General Assembly, I built full-stack web apps on my own and with a team.',

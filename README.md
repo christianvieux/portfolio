@@ -24,11 +24,14 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Creates the production build.                                |
 | `npm start`     | Serves the production build after it has been created.       |
 
-## Where things live
+## Make it yours
 
-- `src/app/data` holds the profile, contact details, career journey, tech stack, projects, and media links.
-- `src/app/sections` lays out the page, and `src/app/components` holds shared UI and interactive controls.
-- `src/app/global.css` defines the layout and theme colors. The theme follows the visitor's system preference until they choose one.
-- `public/resume.pdf` is the file served by the resume download button.
+- Edit `src/app/data/heroContent.js` for your name, role, portrait, short introduction, availability, site URL, and search description. Your name also supplies the navigation initials, résumé download filename, and copyright. Put your About Me text and career milestones in `aboutContent.js` in the same folder.
+- Add your email, social URLs, and résumé path to `contactContent.js`. The default download is `public/resume.pdf`. If you host images on a new domain, allow it in `next.config.mjs`.
+- Add a project in `projectsContent.js` with its thumbnail, description, links, and technology IDs. Use `featured: true` for the featured badge. Engineering notes go in `highlights`. An optional `demo` takes a video `url`. For chapter navigation, add `timestamps` with a `time` such as `01:18` and a short `label`. Set `demo.available` to `true` once you've checked playback to show the walkthrough badge. The player can also take a `captions` object with a WebVTT `url`, `language`, and `label`.
+- Edit `techStack.js` for technology names, icons, category colors, and official links. Use the registry IDs in both your stack and projects. Mark a technology with `projectFilter: true` to offer it as a filter whenever a project uses it.
+- Adjust the `--portfolio-*` color pairs in `src/app/global.css` to change the light and dark palettes. The site follows the system theme until a visitor picks one.
+
+The General Assembly milestone uses the gear mark from [General Assembly’s GitHub profile](https://github.com/generalassembly). A milestone can omit its optional `logo` or use an image from `public/`.
 
 Feel free to take inspiration for your own portfolio or reach out through the site if you have questions.

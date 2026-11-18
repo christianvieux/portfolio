@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight, Code, Star } from 'lucide-react'
+import { ArrowUpRight, Code, Star, Video } from 'lucide-react'
 import Chip from './Chip'
 import ProjectModal from './ProjectModal'
 import { TechnologyList } from './TechStack'
@@ -38,6 +38,13 @@ export default function ProjectCard({ project }) {
                     {featured && (
                         <Chip variant="featured" label="Featured" icon={Star} />
                     )}
+                    {demo?.available && demo.url && (
+                        <Chip
+                            variant="walkthrough"
+                            label="Walkthrough"
+                            icon={Video}
+                        />
+                    )}
                     {context}
                 </div>
                 <h3
@@ -61,7 +68,14 @@ export default function ProjectCard({ project }) {
                         highlights={highlights}
                         demo={demo}
                         thumbnail={thumbnail}
-                    />
+                    >
+                        {tech.length > 0 && (
+                            <TechnologyList
+                                items={tech}
+                                label="Project technologies"
+                            />
+                        )}
+                    </ProjectModal>
                 )}
                 <div className="mt-auto pt-3">
                     <TechnologyList items={tech} label="Technologies" />

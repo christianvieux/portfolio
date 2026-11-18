@@ -9,6 +9,7 @@ export const projects = [
         description:
             'A music-sharing app for uploading, discovering, and streaming tracks.',
         demo: {
+            available: false,
             url: 'https://christianvieux-public-files.s3.us-east-1.amazonaws.com/videos/Demo_Video_trackfusionweb.mp4',
             timestamps: [
                 { time: '00:00', label: 'Project Overview and Tech Stack' },

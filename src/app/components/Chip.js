@@ -3,26 +3,33 @@ const variants = {
     backend: 'border-teal-line bg-teal-tint text-teal-ink',
     cloud: 'border-gold-line bg-gold-tint text-gold-ink',
     featured: 'border-violet-line bg-violet-tint text-violet-ink font-semibold',
+    walkthrough: 'border-violet-line bg-violet-tint text-violet-ink',
     available: 'border-green-line bg-green-tint text-green-ink',
 }
 
-export default function Chip({ label, icon: Icon, variant = 'frontend' }) {
+export default function Chip({ label, icon: Icon, variant = 'frontend', url }) {
+    const Element = url ? 'a' : 'span'
+    const statusIcon = variant === 'featured' || variant === 'walkthrough'
     return (
-        <span
-            className={`inline-flex h-6 items-center gap-1.5 border px-2 text-xs leading-none font-medium whitespace-nowrap ${variant === 'available' ? 'rounded-full' : 'rounded-md'} ${variants[variant]}`}
+        <Element
+            {...(url && {
+                href: url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                'aria-label': `${label} website (opens in a new tab)`,
+            })}
+            className={`${url ? 'technology-link' : ''} inline-flex h-6 items-center gap-1.5 border px-2 text-xs leading-none font-medium whitespace-nowrap ${variant === 'available' ? 'rounded-full' : 'rounded-md'} ${variants[variant]}`}
         >
             {Icon && (
                 <span
                     className={
-                        variant === 'featured'
+                        statusIcon
                             ? 'inline-flex'
                             : 'grid size-[15px] place-items-center rounded-[3px] bg-white text-neutral-800'
                     }
                 >
                     <Icon
-                        className={
-                            variant === 'featured' ? 'size-3.5' : 'size-3'
-                        }
+                        className={statusIcon ? 'size-3.5' : 'size-3'}
                         aria-hidden="true"
                     />
                 </span>
@@ -34,6 +41,6 @@ export default function Chip({ label, icon: Icon, variant = 'frontend' }) {
                 />
             )}
             <span>{label}</span>
-        </span>
+        </Element>
     )
 }

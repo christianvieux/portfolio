@@ -1,6 +1,8 @@
 import DarkModeSwitch from '../components/DarkModeSwitch'
+import { heroContent } from '../data/heroContent'
 
 export default function NavSection() {
+    const { name } = heroContent
     return (
         <header className="site-header sticky top-0 z-10 border-b border-line">
             <a
@@ -15,10 +17,14 @@ export default function NavSection() {
             >
                 <a
                     href="#main"
-                    aria-label="Christian Vieux, back to top"
+                    aria-label={`${name}, back to top`}
                     className="grid size-10 shrink-0 place-items-center rounded-xl border border-violet-line bg-violet-tint text-sm font-bold tracking-tight text-violet-ink"
                 >
-                    CV
+                    {name
+                        .trim()
+                        .split(/\s+/)
+                        .map((part) => part[0])
+                        .join('')}
                 </a>
                 <div className="flex items-center gap-1 sm:gap-4">
                     <a className="nav-link" href="#about">

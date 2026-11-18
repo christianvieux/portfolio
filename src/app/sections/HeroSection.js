@@ -5,7 +5,7 @@ import contactContent from '../data/contactContent'
 import { heroContent } from '../data/heroContent'
 
 export default function HeroSection() {
-    const { name, title, introduction, image } = heroContent
+    const { name, title, introduction, image, availability } = heroContent
 
     return (
         <section
@@ -31,7 +31,9 @@ export default function HeroSection() {
                     <p className="text-base font-semibold text-violet-ink sm:text-xl">
                         {title}
                     </p>
-                    <Chip label="Open to work" variant="available" />
+                    {availability && (
+                        <Chip label={availability} variant="available" />
+                    )}
                 </div>
             </div>
             <p className="col-span-full mt-4 text-base text-subtle sm:col-start-2 sm:mt-2 sm:text-lg">
@@ -44,7 +46,7 @@ export default function HeroSection() {
                 <a
                     className="action action-primary"
                     href={contactContent.resume}
-                    download="Christian-Vieux-Resume.pdf"
+                    download={`${name.trim().replace(/\s+/g, '-')}-Resume.pdf`}
                 >
                     <Download size={17} aria-hidden="true" />
                     Download Resume

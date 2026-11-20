@@ -1,0 +1,302 @@
+/* Reuse the space above the hero for the editor header. Both modes keep one document origin. */
+html:has(.editor-chrome) {
+    --tab-height: 1.25rem;
+    --path-height: 1rem;
+    --nav-height: 2.75rem;
+    --status-height: calc(1.125rem + 1px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(var(--status-height) + 0.5rem);
+    --header-extra: calc(
+        var(--tab-height) + var(--path-height) + var(--nav-height) - 3.75rem
+    );
+    scroll-padding-top: calc(4.75rem + var(--header-extra));
+}
+
+@media (min-width: 40rem) {
+    html:has(.editor-chrome) {
+        --tab-height: 1.625rem;
+        --path-height: 1.25rem;
+        --nav-height: 3rem;
+    }
+}
+
+/* A sibling of the portfolio document keeps its footer and section geometry intact. */
+html:has(.editor-chrome) body::after {
+    content: '';
+    display: block;
+    height: var(--status-height);
+}
+
+.site-header:has(.editor-chrome) nav {
+    min-height: var(--nav-height);
+}
+.editor-chrome,
+.editor-layer {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    user-select: none;
+}
+
+.editor-chrome {
+    --edge-pad: max(0.75rem, env(safe-area-inset-left));
+    background: color-mix(
+        in srgb,
+        var(--portfolio-violet-tint) 42%,
+        var(--portfolio-canvas)
+    );
+    color: var(--portfolio-subtle);
+}
+
+.editor-file {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    height: var(--tab-height);
+    margin-left: var(--edge-pad);
+    padding-inline: 0.625rem 1rem;
+    border: 1px solid var(--portfolio-line);
+    border-top: 2px solid var(--portfolio-action);
+    border-bottom: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: var(--portfolio-canvas);
+    color: var(--portfolio-violet-ink);
+}
+
+.editor-file b {
+    color: var(--portfolio-gold-ink);
+    background: var(--portfolio-gold-tint);
+    padding: 0 0.1875rem;
+}
+
+.editor-path {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: var(--path-height);
+    padding-inline: var(--edge-pad);
+    background: var(--portfolio-canvas);
+    border-bottom: 1px solid var(--portfolio-line);
+}
+
+.editor-root-path {
+    display: contents;
+}
+
+.editor-path strong {
+    color: var(--portfolio-violet-ink);
+    font-weight: 500;
+}
+
+.editor-path svg {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    color: var(--portfolio-subtle);
+}
+
+@media (max-width: 24rem) {
+    .editor-root-path {
+        display: none;
+    }
+
+    .editor-path {
+        gap: 0.1875rem;
+        font-size: 0.625rem;
+    }
+}
+
+.site-header:has(
+        .editor-chrome:is([data-section='about'], [data-section='journey'])
+    )
+    a[href='#about'],
+.site-header:has(
+        .editor-chrome:is([data-section='projects'], [data-section='gamedev'])
+    )
+    a[href='#projects'] {
+    color: var(--portfolio-violet-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+.editor-layer {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+}
+
+/* Scroll coordinates must update in the same frame, including in reduced-motion mode. */
+.editor-layer *,
+.editor-layer ::before {
+    transition-property: none;
+}
+
+.editor-paper {
+    --row: var(--portfolio-leading);
+    --gutter: clamp(1.625rem, (100% - var(--page-max)) / 2 - 1rem, 3rem);
+    position: absolute;
+    z-index: -1;
+    inset: var(--intro-inset) 0 0;
+}
+
+.editor-numbers,
+.editor-code,
+.editor-map,
+.editor-status {
+    display: none;
+}
+
+.editor-numbers,
+.editor-code {
+    position: absolute;
+    font: inherit;
+    line-height: var(--row);
+    white-space: pre;
+}
+
+.editor-numbers {
+    left: 0;
+    width: var(--gutter);
+    padding-right: 0.375rem;
+    text-align: right;
+    color: var(--portfolio-subtle);
+}
+
+@media (min-width: 62rem) {
+    .editor-numbers {
+        display: block;
+        opacity: 0.64;
+    }
+
+    .editor-paper::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--gutter);
+        border-right: 1px solid var(--portfolio-line);
+    }
+}
+
+.editor-highlight > div {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--row-count) * var(--row));
+    transform: translateY(calc(var(--row-index) * var(--row)));
+    background: color-mix(in srgb, var(--portfolio-action) 6%, transparent);
+    box-shadow: inset 0 1px
+        color-mix(in srgb, var(--portfolio-action) 14%, transparent);
+}
+
+.editor-status {
+    position: fixed;
+    z-index: 2;
+    height: var(--status-height);
+    inset: auto 0 0;
+    display: block;
+    border-top: 1px solid var(--portfolio-violet-line);
+    background: var(--portfolio-violet-tint);
+    color: var(--portfolio-violet-ink);
+    line-height: 1.125rem;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.editor-status > div,
+.editor-status span {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.editor-status > div {
+    justify-content: space-between;
+    padding-inline: max(0.75rem, env(safe-area-inset-left))
+        max(0.75rem, env(safe-area-inset-right));
+}
+
+.editor-status i {
+    height: 0.65em;
+    border-left: 1px solid var(--portfolio-violet-line);
+    margin-inline: 0.375rem;
+}
+
+@media (max-width: 32rem) {
+    .editor-status .editor-encoding {
+        display: none;
+    }
+}
+
+@media (min-width: 70rem) {
+    .editor-code {
+        display: block;
+        top: var(--row);
+        right: max(2rem, (100% - var(--page-max)) / 2);
+        width: var(--code-column);
+        overflow: hidden;
+        color: var(--portfolio-subtle);
+        opacity: 0.44;
+    }
+
+    .editor-code span {
+        color: var(--portfolio-violet-ink);
+    }
+
+    .editor-code i {
+        font-style: normal;
+        color: var(--portfolio-teal-ink);
+    }
+}
+
+@media (min-width: 74rem) {
+    .editor-map {
+        display: block;
+        position: fixed;
+        pointer-events: auto;
+        touch-action: none;
+        cursor: ns-resize;
+        right: max(0.625rem, env(safe-area-inset-right));
+        width: 2.5rem;
+        height: min(15rem, 40vh);
+        border-left: 1px solid var(--portfolio-line);
+    }
+
+    .editor-bands span,
+    .editor-map-window {
+        position: absolute;
+        inset-inline: 0;
+    }
+
+    .editor-bands span {
+        color: var(--portfolio-violet-line);
+        border-block-end: 4px solid var(--portfolio-canvas);
+        background: repeating-linear-gradient(
+            to bottom,
+            currentColor 0 1px,
+            transparent 1px 4px
+        );
+        mask-image: repeating-linear-gradient(
+            165deg,
+            transparent 0 1px,
+            black 2px 9px,
+            transparent 10px 12px
+        );
+        margin-inline: 0.375rem 0.25rem;
+    }
+
+    .editor-bands span:nth-child(even) {
+        margin-inline: 0.625rem 0.5rem;
+    }
+
+    .editor-bands [data-active='true'] {
+        color: var(--portfolio-action);
+    }
+
+    .editor-map-window {
+        background: color-mix(
+            in srgb,
+            var(--portfolio-action) 10%,
+            transparent
+        );
+        border: 1px solid var(--portfolio-violet-line);
+    }
+}

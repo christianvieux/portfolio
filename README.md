@@ -32,6 +32,12 @@ Open [http://localhost:3000](http://localhost:3000).
 - Edit `techStack.js` for technology names, icons, category colors, and official links. Use the registry IDs in both your stack and projects. Mark a technology with `projectFilter: true` to offer it as a filter whenever a project uses it.
 - Adjust the `--portfolio-*` color pairs in `src/app/global.css` to change the light and dark palettes. The site follows the system theme until a visitor picks one.
 
+The optional editor places a file tab and breadcrumb above the navigation. Selecting portfolio text highlights its rows. Wide screens also show a gutter, profile snippet, and minimap that supports clicking, dragging, and keyboard navigation. The fixed status bar reserves matching space below the footer. Set `appearance.editorExperience` to `false` in `src/app/data/portfolioConfig.js` to remove the frame, its reserved space, and its listeners.
+
+Gutter numbers follow the virtual outline in `EditorExperience.js`. Wrapped rows share a line, and compact sections show representative labels. Folding Additional Experience hides its range and keeps the footer’s line stable.
+
+Set `lastUpdated` in the same file to the date of a meaningful portfolio change, using `YYYY-MM-DD`. The footer displays that date in both modes.
+
 Milestone `icons` can reference a component or an image from `public/`. The timeline uses the [General Assembly profile mark](https://github.com/generalassembly), the [CUNY brand mark](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and the Blender, Udemy, and Terraform marks from [Simple Icons](https://simpleicons.org/).
 
 Feel free to take inspiration for your own portfolio or reach out through the site if you have questions.

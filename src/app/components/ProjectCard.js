@@ -50,7 +50,7 @@ export default function ProjectCard({ project }) {
                 </div>
                 <h3
                     id={`${id}-title`}
-                    className="text-xl leading-tight font-bold tracking-tight"
+                    className="text-xl leading-(--portfolio-leading) font-bold tracking-tight"
                 >
                     {title}
                 </h3>

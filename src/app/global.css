@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@heroui/styles';
+@import './editor.css';
 
 @theme inline {
     --font-sans: var(--font-geist-sans), system-ui, sans-serif;
@@ -26,6 +27,8 @@
 
 :root {
     color-scheme: light dark;
+    --page-max: 64rem;
+    --portfolio-leading: 1.5rem;
     --portfolio-canvas: light-dark(#f4f5f7, #0c0509);
     --portfolio-panel: light-dark(#ffffff, #1b1a28);
     --portfolio-ink: light-dark(#201a2b, #f5effb);
@@ -118,8 +121,30 @@
 }
 
 @layer components {
+    #portfolio-document {
+        margin-top: calc(0px - var(--header-extra, 0px));
+        --intro-inset: 2rem;
+        --code-column: 14rem;
+    }
+
+    .portfolio-main {
+        padding-top: var(--intro-inset);
+    }
+
+    @media (min-width: 640px) {
+        #portfolio-document {
+            --intro-inset: 2.75rem;
+        }
+    }
+
+    @media (min-width: 70rem) {
+        .portfolio-hero {
+            padding-inline-end: var(--code-column);
+        }
+    }
+
     .page-width {
-        width: min(100% - clamp(2rem, 6vw, 5rem), 64rem);
+        width: min(100% - clamp(2rem, 6vw, 5rem), var(--page-max));
         margin-inline: auto;
     }
 
@@ -142,6 +167,21 @@
 
     .nav-link {
         @apply inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium text-subtle hover:text-violet-ink;
+    }
+
+    :is(#contact, #about, #projects):target {
+        position: relative;
+        isolation: isolate;
+    }
+
+    :is(#contact, #about, #projects):target::before {
+        content: '';
+        position: absolute;
+        inset: 0 -0.5rem;
+        z-index: -1;
+        border-radius: 0.75rem;
+        background: color-mix(in srgb, var(--portfolio-action) 7%, transparent);
+        pointer-events: none;
     }
 
     .hero-title {

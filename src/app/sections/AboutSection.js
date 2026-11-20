@@ -14,13 +14,14 @@ export default function AboutSection() {
                     <h2 id="about-heading" className="section-title">
                         About Me
                     </h2>
-                    <MarkdownText className="mt-4 max-w-[54ch] space-y-3 text-base leading-relaxed">
+                    <MarkdownText className="mt-4 max-w-[54ch] space-y-3 text-base leading-(--portfolio-leading) lg:space-y-6">
                         {aboutContent}
                     </MarkdownText>
                 </section>
                 <TechStack />
             </div>
             <section
+                id="journey"
                 aria-labelledby="journey-heading"
                 className="section-spacing @container"
             >

@@ -19,7 +19,7 @@ export default function TechStack() {
             <h2 id="tech-stack-heading" className="section-title">
                 Tech Stack
             </h2>
-            <div className="mt-4 space-y-3.5">
+            <div className="mt-4 space-y-4">
                 {techStackData.map(({ title, items }) => (
                     <div key={title}>
                         <h3 className="mb-2 text-xs font-bold tracking-wide text-violet-ink uppercase">

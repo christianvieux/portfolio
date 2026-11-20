@@ -1,5 +1,14 @@
+import EditorExperience from '../components/EditorExperience'
+import { portfolioConfig } from '../data/portfolioConfig'
 import DarkModeSwitch from '../components/DarkModeSwitch'
+import { projects } from '../data/projectsContent'
 import { heroContent } from '../data/heroContent'
+
+const sectionLinks = [
+    { id: 'contact', label: 'Contact' },
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Work' },
+]
 
 export default function NavSection() {
     const { name } = heroContent
@@ -11,6 +20,15 @@ export default function NavSection() {
             >
                 Skip to content
             </a>
+            {portfolioConfig.appearance.editorExperience && (
+                <EditorExperience
+                    name={name}
+                    role={heroContent.title}
+                    featured={
+                        projects.find((project) => project.featured)?.title
+                    }
+                />
+            )}
             <nav
                 aria-label="Portfolio"
                 className="page-width flex min-h-15 items-center justify-between gap-3"
@@ -26,13 +44,16 @@ export default function NavSection() {
                         .map((part) => part[0])
                         .join('')}
                 </a>
-                <div className="flex items-center gap-1 sm:gap-4">
-                    <a className="nav-link" href="#about">
-                        About
-                    </a>
-                    <a className="nav-link" href="#projects">
-                        Work
-                    </a>
+                <div className="flex shrink-0 items-center gap-1 sm:gap-4">
+                    {sectionLinks.map(({ id, label }) => (
+                        <a
+                            key={id}
+                            className="nav-link px-2 sm:px-2.5"
+                            href={`#${id}`}
+                        >
+                            {label}
+                        </a>
+                    ))}
                     <DarkModeSwitch />
                 </div>
             </nav>

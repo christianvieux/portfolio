@@ -11,7 +11,7 @@ export default function HeroSection() {
         <section
             id="hero-section"
             aria-labelledby="name"
-            className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 pb-7 sm:gap-x-7 sm:pb-9"
+            className="portfolio-hero grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 pb-7 sm:gap-x-7 sm:pb-9 lg:pb-6"
         >
             <div className="relative size-16 overflow-hidden rounded-full border-2 border-violet-line bg-violet-tint shadow-sm min-[375px]:size-20 sm:row-span-3 sm:size-32 lg:size-40">
                 <Image
@@ -27,8 +27,8 @@ export default function HeroSection() {
                 <h1 id="name" className="hero-title font-bold">
                     {name}
                 </h1>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <p className="text-base font-semibold text-violet-ink sm:text-xl">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:mt-2">
+                    <p className="text-base font-semibold text-violet-ink sm:text-xl lg:leading-(--portfolio-leading)">
                         {title}
                     </p>
                     {availability && (
@@ -36,11 +36,10 @@ export default function HeroSection() {
                     )}
                 </div>
             </div>
-            <p className="col-span-full mt-4 text-base text-subtle sm:col-start-2 sm:mt-2 sm:text-lg">
+            <p className="col-span-full mt-4 text-base text-subtle sm:col-start-2 sm:mt-2 sm:text-lg sm:leading-(--portfolio-leading) lg:mt-6">
                 {introduction}
             </p>
             <div
-                id="contact"
                 className="col-span-full mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 sm:col-start-2"
             >
                 <a
@@ -59,7 +58,10 @@ export default function HeroSection() {
                     Email Me
                 </a>
                 <div className="flex gap-1 sm:ml-1">
-                    <a className="nav-link" href={contactContent.github}>
+                    <a
+                        className="nav-link pl-0 sm:pl-2.5"
+                        href={contactContent.github}
+                    >
                         GitHub
                     </a>
                     <a className="nav-link" href={contactContent.linkedin}>

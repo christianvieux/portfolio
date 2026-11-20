@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ArrowUpRight, Code, Star, Video } from 'lucide-react'
 import Chip from './Chip'
 import MarkdownText from './MarkdownText'
+import ProjectEngineeringDetails from './ProjectEngineeringDetails'
 import ProjectModal from './ProjectModal'
 import { TechnologyList } from './TechStack'
 
@@ -64,14 +65,12 @@ export default function ProjectCard({ project }) {
                     <ProjectModal
                         title={title}
                         description={<MarkdownText>{description}</MarkdownText>}
-                        highlights={highlights?.map(
-                            ({ title, description }) => ({
-                                title,
-                                description: (
-                                    <MarkdownText>{description}</MarkdownText>
-                                ),
-                            })
-                        )}
+                        engineeringDetails={
+                            <ProjectEngineeringDetails
+                                projectId={id}
+                                highlights={highlights}
+                            />
+                        }
                         demo={demo}
                         thumbnail={thumbnail}
                     >

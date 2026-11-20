@@ -1,0 +1,36 @@
+.terminal {
+    cursor: default;
+}
+
+.terminal a[href] {
+    cursor: pointer;
+}
+
+.terminal ::selection {
+    background-color: color-mix(
+        in srgb,
+        var(--portfolio-action) 30%,
+        var(--portfolio-panel)
+    );
+    color: var(--portfolio-ink);
+}
+
+.cursor {
+    background-color: color-mix(
+        in srgb,
+        var(--portfolio-action) 75%,
+        var(--portfolio-subtle)
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cursor {
+        animation: blink 1.2s step-end infinite;
+    }
+}
+
+@keyframes blink {
+    55% {
+        visibility: hidden;
+    }
+}

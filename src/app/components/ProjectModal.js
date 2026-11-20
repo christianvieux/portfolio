@@ -7,7 +7,7 @@ import VideoPlayerWithTimestamps from './VideoPlayerWithTimestamps'
 export default function ProjectModal({
     title,
     description,
-    highlights,
+    engineeringDetails,
     demo,
     thumbnail,
     children,
@@ -41,22 +41,7 @@ export default function ProjectModal({
                                 <h3 className="mb-1 font-semibold">Overview</h3>
                                 {description}
                             </section>
-                            {highlights?.length > 0 && (
-                                <div className="space-y-4 rounded-xl bg-canvas p-4">
-                                    {highlights.map(
-                                        ({ title, description }) => (
-                                            <section key={title}>
-                                                <h3 className="font-semibold">
-                                                    {title}
-                                                </h3>
-                                                <div className="mt-1">
-                                                    {description}
-                                                </div>
-                                            </section>
-                                        )
-                                    )}
-                                </div>
-                            )}
+                            {engineeringDetails}
                             {children && (
                                 <section>
                                     <h3 className="mb-2 font-semibold">

@@ -132,12 +132,16 @@ html:has(.editor-chrome) body::after {
     transition-property: none;
 }
 
+.editor-paper,
+.editor-selection {
+    position: absolute;
+    inset: var(--intro-inset) 0 0;
+}
+
 .editor-paper {
     --row: var(--portfolio-leading);
     --gutter: 0px;
-    position: absolute;
     z-index: -1;
-    inset: var(--intro-inset) 0 0;
 }
 
 .editor-numbers,
@@ -223,8 +227,43 @@ html:has(.editor-chrome) #portfolio-document {
     --editor-selection: light-dark(#dcd9e5, #373444);
 }
 
+.editor-selection > span {
+    position: absolute;
+}
+
+.editor-gap {
+    background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--portfolio-subtle) 60%, transparent) 0.8px,
+            transparent 1px
+        )
+        0 center / 0.5rem 4px repeat-x var(--editor-selection);
+}
+
+.editor-cursor {
+    width: 1.5px;
+    background: var(--portfolio-violet-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .editor-cursor {
+        animation: editor-cursor-blink 1.2s step-end infinite;
+    }
+
+    @keyframes editor-cursor-blink {
+        60% {
+            opacity: 0;
+        }
+    }
+}
+
 html:has(.editor-chrome) #portfolio-document ::selection {
     background-color: var(--editor-selection);
+}
+
+html:has(.editor-chrome) #portfolio-document a[href] {
+    -webkit-user-drag: none;
+    user-select: text;
 }
 
 html:has(.editor-chrome) #portfolio-document :is(img, svg, .journey-marker) {

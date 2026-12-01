@@ -3,7 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Braces, ChevronRight } from 'lucide-react'
-import { selectionFocusRect } from './editor/selection'
+import { readTextSelection } from './editor/selection'
+import {
+    occupiedTextAndSurfaces,
+    selectionGaps,
+    selectionLine,
+} from './editor/visualLines'
+import { renderSelection } from './editor/decorations'
 
 // Ordered source locations for the landmarks in the shared portfolio layout.
 const sections = [
@@ -70,6 +76,7 @@ export default function EditorExperience({ name, role, featured }) {
     const paper = useRef(null)
     const numbers = useRef(null)
     const changes = useRef(null)
+    const decorations = useRef(null)
     const map = useRef(null)
     const mini = useRef(null)
     const viewport = useRef(null)
@@ -97,7 +104,9 @@ export default function EditorExperience({ name, role, featured }) {
         let drag
         let pendingMapY
         let needsSelection = true
-        let selectedRow
+        let contentLeft
+        let occupied
+        let selectedLine
         let frame = 0
         let needsMeasure = true
         const experience = document.getElementById('gamedev')
@@ -120,6 +129,9 @@ export default function EditorExperience({ name, role, featured }) {
                 ) || header.offsetHeight
 
             const rect = paper.current.getBoundingClientRect()
+            contentLeft = hasGutter.matches
+                ? numbers.current.getBoundingClientRect().right - rect.left
+                : 0
             origin = y + rect.top
             height = rect.height
             step = parseFloat(getComputedStyle(numbers.current).lineHeight)
@@ -217,13 +229,23 @@ export default function EditorExperience({ name, role, featured }) {
         }
 
         function updateSelection() {
-            const focus = selectionFocusRect(content)
-            selectedRow = focus
-                ? Math.floor(
-                      (focus.top + scrollY + focus.height / 2 - origin) / step
+            const bounds = paper.current.getBoundingClientRect()
+            const selection = readTextSelection(content, bounds)
+            const focus = selection?.focus
+            selectedLine = selectionLine(rows, focus, step)
+            const gaps = selection
+                ? selectionGaps(
+                      selection.fragments,
+                      step,
+                      () => {
+                          occupied ??= occupiedTextAndSurfaces(content, bounds)
+                          return occupied
+                      },
+                      contentLeft
                   )
-                : undefined
-            const label = numberLabels.get(rows[selectedRow])
+                : []
+            renderSelection(decorations.current, focus, gaps)
+            const label = numberLabels.get(selectedLine)
             if (label !== activeLabel) {
                 activeLabel?.removeAttribute('data-active')
                 label?.setAttribute('data-active', '')
@@ -341,7 +363,7 @@ export default function EditorExperience({ name, role, featured }) {
                     Math.floor((readingY - origin) / step)
                 )
             )
-            const line = rows[selectedRow] ?? rows[readingRow]
+            const line = selectedLine ?? rows[readingRow]
             if (status.current.textContent !== String(line)) {
                 status.current.textContent = line
                 statusSection.current.textContent =
@@ -358,6 +380,7 @@ export default function EditorExperience({ name, role, featured }) {
         }
         function invalidate() {
             needsMeasure = true
+            occupied = undefined
             schedule()
         }
         function selectionChanged() {
@@ -373,6 +396,16 @@ export default function EditorExperience({ name, role, featured }) {
             lostpointercapture: endDrag,
             keydown: navigateWithKey,
         }
+        // Filtering can replace a card without changing any section dimensions.
+        const mutations = new MutationObserver(invalidate)
+        for (const root of content)
+            mutations.observe(root, {
+                subtree: true,
+                childList: true,
+                characterData: true,
+                attributes: true,
+                attributeFilter: ['class', 'open', 'hidden'],
+            })
         const observer = new ResizeObserver(invalidate)
         for (const element of [host, header, ...landmarks])
             observer.observe(element)
@@ -384,6 +417,7 @@ export default function EditorExperience({ name, role, featured }) {
         document.fonts.addEventListener('loadingdone', invalidate)
         schedule()
         return () => {
+            mutations.disconnect()
             observer.disconnect()
             document.removeEventListener('selectionchange', selectionChanged)
             for (const [type, listener] of Object.entries(mapListeners))
@@ -446,6 +480,11 @@ export default function EditorExperience({ name, role, featured }) {
                                 {'\n};'}
                             </pre>
                         </div>
+                        <div
+                            ref={decorations}
+                            className="editor-selection"
+                            aria-hidden="true"
+                        />
                         <div
                             ref={map}
                             className="editor-map"

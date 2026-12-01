@@ -1,16 +1,24 @@
 import Image from 'next/image'
-import { ArrowUpRight, Code, Star, Video } from 'lucide-react'
+import { Code, Star, Video } from 'lucide-react'
+import { ProjectStatus, ProjectAction } from './ProjectAvailability'
 import Chip from './Chip'
 import MarkdownText from './MarkdownText'
 import ProjectEngineeringDetails from './ProjectEngineeringDetails'
 import ProjectModal from './ProjectModal'
 import { TechnologyList } from './TechStack'
 
+const developmentDate = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+})
+
 export default function ProjectCard({ project }) {
     const {
         id,
         title,
         context,
+        development,
         featured,
         thumbnail,
         description,
@@ -19,6 +27,7 @@ export default function ProjectCard({ project }) {
         demo,
         tech,
         links,
+        hosting,
     } = project
 
     return (
@@ -34,6 +43,7 @@ export default function ProjectCard({ project }) {
                     sizes="(min-width: 1024px) 330px, (min-width: 768px) 352px, (min-width: 640px) 46vw, (min-width: 400px) 352px, calc(100vw - 2rem)"
                     className="object-contain"
                 />
+                <ProjectStatus hosting={hosting} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">
                 <div className="mb-1.5 flex min-h-6 flex-wrap items-center gap-2 text-xs font-medium text-subtle">
@@ -48,6 +58,16 @@ export default function ProjectCard({ project }) {
                         />
                     )}
                     {context}
+                    <span
+                        className={
+                            context ? 'border-l border-line pl-2' : undefined
+                        }
+                    >
+                        {developmentDate.formatRange(
+                            new Date(development.from),
+                            new Date(development.through)
+                        )}
+                    </span>
                 </div>
                 <h3
                     id={`${id}-title`}
@@ -85,20 +105,18 @@ export default function ProjectCard({ project }) {
                 <div className="mt-auto pt-3">
                     <TechnologyList items={tech} label="Technologies" />
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 border-t border-line pt-1">
-                        {links.map(({ label, url, type }) => {
-                            const Icon = type === 'live' ? ArrowUpRight : Code
-                            return (
-                                <a
-                                    key={url}
-                                    href={url}
-                                    aria-label={`${label} for ${title}`}
-                                    className="portfolio-link"
-                                >
-                                    <Icon size={16} aria-hidden="true" />
-                                    {label}
-                                </a>
-                            )
-                        })}
+                        <ProjectAction hosting={hosting} title={title} />
+                        {links.map(({ label, url }) => (
+                            <a
+                                key={url}
+                                href={url}
+                                aria-label={`${label} for ${title}`}
+                                className="portfolio-link"
+                            >
+                                <Code size={16} aria-hidden="true" />
+                                {label}
+                            </a>
+                        ))}
                     </div>
                 </div>
             </div>

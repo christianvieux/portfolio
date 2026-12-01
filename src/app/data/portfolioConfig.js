@@ -2,5 +2,5 @@ export const portfolioConfig = {
     appearance: {
         editorExperience: true,
     },
-    lastUpdated: '2026-11-19',
+    lastUpdated: '2026-12-01',
 }

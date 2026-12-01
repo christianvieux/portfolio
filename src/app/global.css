@@ -49,6 +49,9 @@
     --portfolio-green-ink: light-dark(#135a3a, #aee6c4);
     --portfolio-green-tint: light-dark(#e0f2e7, #172d22);
     --portfolio-green-line: light-dark(#a8d3b8, #3a6650);
+    --portfolio-error-ink: light-dark(#843835, #f2b4ac);
+    --portfolio-error-tint: light-dark(#f8e9e7, #361e20);
+    --portfolio-error-line: light-dark(#d9b4ae, #704346);
 }
 
 :root[data-theme='light'] {
@@ -278,6 +281,28 @@
 
     .project-image {
         @apply relative aspect-video overflow-hidden border-b border-line bg-canvas;
+    }
+
+    .project-status {
+        @apply absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-2 py-0.5 text-xs font-semibold text-subtle shadow-sm;
+    }
+
+    .project-status[data-tone='ready'] {
+        @apply border-green-line bg-green-tint text-green-ink;
+    }
+
+    .project-status[data-tone='transition'] {
+        @apply border-gold-line bg-gold-tint text-gold-ink;
+    }
+
+    .project-status[data-tone='failed'] {
+        color: var(--portfolio-error-ink);
+        background: var(--portfolio-error-tint);
+        border-color: var(--portfolio-error-line);
+    }
+
+    .project-action[data-tone='ready'] svg {
+        @apply text-green-ink;
     }
 
     .project-grid {

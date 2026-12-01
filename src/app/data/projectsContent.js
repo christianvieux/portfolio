@@ -1,6 +1,15 @@
-export const projects = [
+export const projectStatusEndpoint =
+    'https://phm-demo.christianvieuxdev.com/__phm/projects'
+
+const catalog = [
     {
         id: 'trackfusionweb',
+        displayPriority: 1,
+        development: { from: '2024-12', through: '2026-11-15' },
+        hosting: {
+            kind: 'permanent',
+            url: 'https://trackfusionweb.vercel.app/home',
+        },
         title: 'TrackFusionWeb',
         context: 'Solo project',
         featured: true,
@@ -51,11 +60,6 @@ export const projects = [
         ],
         links: [
             {
-                label: 'Live site',
-                url: 'https://www.trackfusionweb.com/home',
-                type: 'live',
-            },
-            {
                 label: 'App Code',
                 url: 'https://github.com/christianvieux/trackfusionweb-app',
             },
@@ -77,34 +81,14 @@ export const projects = [
         ],
     },
     {
-        id: 'file-sharing',
-        title: 'File Sharing App',
-        context: 'Solo project',
-        thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748972079/Portfolio/ctyk94f2ctcgk6hzlfmq.jpg',
-        description:
-            'Upload and manage files, then share them through **links that expire**.',
-        contribution:
-            'Built the Next.js interface and .NET API with AWS-backed storage.',
-        links: [
-            {
-                label: 'Live site',
-                url: 'https://files.projects.christianvieuxdev.com',
-                type: 'live',
-            },
-            {
-                label: 'App Code',
-                url: 'https://github.com/christianvieux/file-sharing-frontend',
-            },
-            {
-                label: 'API Code',
-                url: 'https://github.com/christianvieux/file-sharing-api',
-            },
-        ],
-        tech: ['next', 'dotnet', 'postgres', 'aws'],
-    },
-    {
         id: 'chapterlist',
+        development: { from: '2025-04', through: '2025-05-06' },
+        featured: true,
+        hosting: {
+            kind: 'on-demand',
+            projectId: 'chapterlist',
+            url: 'https://reading.projects.christianvieuxdev.com/',
+        },
         title: 'ChapterList',
         context: 'Team of four',
         thumbnail:
@@ -113,11 +97,6 @@ export const projects = [
         contribution:
             'Led **AWS deployment and infrastructure setup** on the backend team.',
         links: [
-            {
-                label: 'Live site',
-                url: 'https://reading.projects.christianvieuxdev.com',
-                type: 'live',
-            },
             {
                 label: 'App Code',
                 url: 'https://github.com/zackaryoconnor/Reading-Tracker-Front-End',
@@ -131,6 +110,13 @@ export const projects = [
     },
     {
         id: 'quotefolio',
+        development: { from: '2025-04', through: '2025-04-17' },
+        featured: true,
+        hosting: {
+            kind: 'on-demand',
+            projectId: 'famous-quotes',
+            url: 'https://quotes.projects.christianvieuxdev.com/',
+        },
         title: 'QuoteFolio',
         context: 'Team of three',
         thumbnail:
@@ -140,11 +126,6 @@ export const projects = [
         contribution:
             'Worked on authentication, quote management, and AWS deployment.',
         links: [
-            {
-                label: 'Live site',
-                url: 'https://quotes.projects.christianvieuxdev.com',
-                type: 'live',
-            },
             {
                 label: 'App Code',
                 url: 'https://github.com/zackaryoconnor/Famous-Quotes',
@@ -158,6 +139,13 @@ export const projects = [
     },
     {
         id: 'recipes',
+        development: { from: '2025-03', through: '2025-06-07' },
+        featured: true,
+        hosting: {
+            kind: 'on-demand',
+            projectId: 'recipe-app',
+            url: 'https://recipes.projects.christianvieuxdev.com/',
+        },
         title: 'Recipes',
         context: 'Solo project',
         thumbnail:
@@ -168,15 +156,71 @@ export const projects = [
             'Built the accounts, recipe management, and commenting features.',
         links: [
             {
-                label: 'Live site',
-                url: 'https://recipes.projects.christianvieuxdev.com/home',
-                type: 'live',
-            },
-            {
                 label: 'Source Code',
                 url: 'https://github.com/christianvieux/GA_Project_2_Recipe',
             },
         ],
         tech: ['node', 'express', 'mongo', 'bootstrap'],
     },
+    {
+        id: 'project-hosting-manager',
+        displayPriority: 2,
+        development: { from: '2026-11', through: '2026-12-01' },
+        title: 'Project Hosting Manager',
+        featured: true,
+        hosting: { kind: 'showcase' },
+        thumbnail: '/phm-console.png',
+        description:
+            'Run approved applications on demand on a shared **EC2** host that shuts down after the last session ends.',
+        highlights: [
+            {
+                title: 'Release verification',
+                description:
+                    'The TypeScript control plane pins each session to a reviewed contract and Docker image archive. The host verifies the release before starting the application.',
+            },
+            {
+                title: 'Session lifecycle',
+                description:
+                    'The visitor launcher waits for readiness. Each application has its own idle and maximum runtime limits, and the local operator console manages releases and sessions.',
+            },
+        ],
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/christianvieux/project-hosting-manager',
+            },
+        ],
+        tech: ['node', 'docker', 'aws', 'terraform'],
+    },
+    {
+        id: 'file-sharing',
+        development: { from: '2025-05', through: '2025-05-21' },
+        hosting: { kind: 'showcase' },
+        title: 'File Sharing App',
+        context: 'Solo project',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748972079/Portfolio/ctyk94f2ctcgk6hzlfmq.jpg',
+        description:
+            'Upload and manage files, then share them through **links that expire**.',
+        contribution:
+            'Built the Next.js interface and .NET API with AWS-backed storage.',
+        links: [
+            {
+                label: 'App Code',
+                url: 'https://github.com/christianvieux/file-sharing-frontend',
+            },
+            {
+                label: 'API Code',
+                url: 'https://github.com/christianvieux/file-sharing-api',
+            },
+        ],
+        tech: ['next', 'dotnet', 'postgres', 'aws'],
+    },
 ]
+
+export const projects = catalog.toSorted(
+    (left, right) =>
+        (left.displayPriority ?? Infinity) -
+            (right.displayPriority ?? Infinity) ||
+        right.development.through.localeCompare(left.development.through)
+)

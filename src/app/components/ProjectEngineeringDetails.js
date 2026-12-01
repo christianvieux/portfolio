@@ -6,15 +6,29 @@ function TerminalPrompt({ projectId, children }) {
     return (
         <p
             aria-hidden="true"
-            className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs leading-relaxed"
+            className={`${styles.prompt} flex flex-wrap items-baseline gap-x-2 gap-y-0.5`}
         >
             <span>
-                <span className="text-green-ink">~/{projectId}</span>{' '}
-                <span className="text-violet-ink">$</span>
+                <span className={styles.path}>~/{projectId}</span>{' '}
+                <span className={styles.delimiter}>$</span>
             </span>
             {children}
         </p>
     )
+}
+
+function terminalMarkdownComponents(termCategories) {
+    return {
+        strong({ children }) {
+            const category =
+                typeof children === 'string' &&
+                Object.hasOwn(termCategories, children)
+                    ? termCategories[children]
+                    : undefined
+
+            return <strong data-category={category}>{children}</strong>
+        },
+    }
 }
 
 export default function ProjectEngineeringDetails({ projectId, highlights }) {
@@ -26,25 +40,35 @@ export default function ProjectEngineeringDetails({ projectId, highlights }) {
         <div
             className={
                 terminal
-                    ? `${styles.terminal} min-w-0 rounded-xl border border-line bg-canvas font-mono wrap-anywhere`
+                    ? `${styles.terminal} min-w-0 rounded-xl border font-mono wrap-anywhere`
                     : 'rounded-xl bg-canvas'
             }
         >
             {terminal && (
                 <div
                     aria-hidden="true"
-                    className="flex items-center gap-1.5 rounded-t-xl border-b border-line bg-violet-tint/40 px-3 py-2 text-xs text-subtle"
+                    className={`${styles.header} flex items-center gap-1.5 rounded-t-xl border-b px-3 py-2 text-xs`}
                 >
-                    <span className="size-2 shrink-0 rounded-full bg-violet-line" />
-                    <span className="size-2 shrink-0 rounded-full bg-violet-line" />
-                    <span className="size-2 shrink-0 rounded-full bg-violet-line" />
+                    <span
+                        className={`${styles.dot} size-2 shrink-0 rounded-full`}
+                    />
+                    <span
+                        className={`${styles.dot} size-2 shrink-0 rounded-full`}
+                    />
+                    <span
+                        className={`${styles.dot} size-2 shrink-0 rounded-full`}
+                    />
                     <span className="ml-1">{projectId}: zsh</span>
                 </div>
             )}
             <div
-                className={terminal ? 'space-y-3 p-3 sm:p-4' : 'space-y-4 p-4'}
+                className={
+                    terminal
+                        ? 'space-y-3 p-3 text-xs leading-relaxed sm:p-4'
+                        : 'space-y-4 p-4'
+                }
             >
-                {highlights.map(({ title, description }) => {
+                {highlights.map(({ title, description, termCategories }) => {
                     const fileName = title
                         .toLowerCase()
                         .replace(/[^a-z0-9]+/g, '-')
@@ -62,13 +86,24 @@ export default function ProjectEngineeringDetails({ projectId, highlights }) {
                             <h3
                                 className={
                                     terminal
-                                        ? 'mt-1.5 text-sm font-semibold'
+                                        ? 'mt-1.5 font-semibold text-white'
                                         : 'font-semibold'
                                 }
                             >
                                 {title}
                             </h3>
-                            <MarkdownText className="mt-1">
+                            <MarkdownText
+                                className={
+                                    terminal ? `${styles.output} mt-1` : 'mt-1'
+                                }
+                                components={
+                                    terminal && termCategories
+                                        ? terminalMarkdownComponents(
+                                              termCategories
+                                          )
+                                        : undefined
+                                }
+                            >
                                 {description}
                             </MarkdownText>
                         </section>

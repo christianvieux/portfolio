@@ -1,9 +1,9 @@
 import ReactMarkdown from 'react-markdown'
 
-export default function MarkdownText({ children, className = '' }) {
+export default function MarkdownText({ children, className = '', components }) {
     return (
         <div className={`markdown-text ${className}`}>
-            <ReactMarkdown>{children}</ReactMarkdown>
+            <ReactMarkdown components={components}>{children}</ReactMarkdown>
         </div>
     )
 }

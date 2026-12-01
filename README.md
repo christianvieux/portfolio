@@ -1,43 +1,45 @@
 # My Portfolio
 
-Hello! 👋 This is the site I use to share my software projects, the tools I work with, and how I got into programming. It features TrackFusionWeb, a few of my other full-stack projects, and a look at my earlier game development work.
+Hi, I’m Christian Vieux. This is where I share projects like TrackFusionWeb, the tools I use, and how I got started in programming.
 
 **[Visit the live portfolio](https://www.christianvieuxdev.com/)** 🌐
 
-The site uses the Next.js App Router, React, JavaScript, and Tailwind CSS. HeroUI handles media dialogs, React Markdown renders the About copy, and Lucide and local SVGs provide the icons.
+## Explore the site
+
+- **Contact** brings you to my introduction, résumé, email, GitHub, and LinkedIn.
+- **About** shares how I got into programming and the tools I use today.
+- **Work** takes you to my projects. Use the filters to browse by technology, or open **Engineering Details** where available to see how a project was built.
+- **Additional Experience**, below the projects, shows some of my earlier game development work.
+
+Use the sun or moon button to switch themes. On wider screens, click or drag the small page map on the right to jump to another part of the site.
 
 ## Run it locally
 
-Use Node.js 22.12 or newer on a supported LTS release and npm.
+Install a long-term support (LTS) version of Node.js, version 22.12 or newer. Then run these commands from the project folder.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open the local site in your browser. [Local preview](http://localhost:3000)
 
-| Command         | What it does                                                 |
-| --------------- | ------------------------------------------------------------ |
-| `npm run dev`   | Starts the development server.                               |
-| `npm run lint`  | Lints with Oxlint's Next.js, React, and accessibility rules. |
-| `npm run build` | Creates the production build.                                |
-| `npm start`     | Serves the production build after it has been created.       |
+| Command         | What it does                               |
+| --------------- | ------------------------------------------ |
+| `npm run dev`   | Lets you preview the site while you edit.  |
+| `npm run lint`  | Checks the code for common problems.       |
+| `npm run build` | Prepares the site for publishing.          |
+| `npm start`     | Runs the finished site after you build it. |
 
 ## Make it yours
 
-- Edit `src/app/data/heroContent.js` for your name, role, portrait, short introduction, availability, site URL, and search description. Your name also supplies the navigation initials, résumé download filename, and copyright. Put your About Me text and career milestones in `aboutContent.js` in the same folder.
-- Add your email, social URLs, and résumé path to `contactContent.js`. The default download is `public/resume.pdf`. If you host images on a new domain, allow it in `next.config.mjs`.
-- Add a project in `projectsContent.js` with its thumbnail, description, links, and technology IDs. Use `featured: true` for the featured badge. Engineering notes go in `highlights`. An optional `demo` takes a video `url`. For chapter navigation, add `timestamps` with a `time` such as `01:18` and a short `label`. Set `demo.available` to `true` once you've checked playback to show the walkthrough badge. The player can also take a `captions` object with a WebVTT `url`, `language`, and `label`.
-- Edit `techStack.js` for technology names, icons, category colors, and official links. Use the registry IDs in both your stack and projects. Mark a technology with `projectFilter: true` to offer it as a filter whenever a project uses it.
-- Adjust the `--portfolio-*` color pairs in `src/app/global.css` to change the light and dark palettes. The site follows the system theme until a visitor picks one.
+- Update your introduction, photo, and site address in [heroContent.js](src/app/data/heroContent.js). Add your story and career milestones in [aboutContent.js](src/app/data/aboutContent.js).
+- Update your email and social links, and point the résumé button to your PDF. The default is `public/resume.pdf`. [contactContent.js](src/app/data/contactContent.js)
+- Add projects with an image, a short description, links, and the tools you used. Use `featured: true` to mark a featured project and `highlights` for the notes in **Engineering Details**. [projectsContent.js](src/app/data/projectsContent.js)
+- In that same file, add a walkthrough link under `demo.url` and use `demo.timestamps` for chapters with a time like `01:18` and a short label. Set `demo.available` to `true` after checking playback to show the walkthrough badge.
+- Add or update the tools shown on the site. Use each tool’s key in your projects, such as `next` for Next.js. Set `projectFilter: true` to let visitors filter by that tool. [techStack.js](src/app/data/techStack.js)
+- Set `appearance.editorExperience` to `false` to turn off the editor styling and show plain engineering notes. Update the footer date in `lastUpdated` using `YYYY-MM-DD` when you make a meaningful change. [portfolioConfig.js](src/app/data/portfolioConfig.js)
 
-The optional editor places a file tab and breadcrumb above the navigation. Selecting portfolio text highlights its rows. Wide screens also show a gutter, profile snippet, and minimap that supports clicking, dragging, and keyboard navigation. The fixed status bar reserves matching space below the footer. Set `appearance.editorExperience` to `false` in `src/app/data/portfolioConfig.js` to remove the frame, its reserved space, and its listeners.
+The site uses Next.js, React, and Tailwind CSS. If you want to change the theme colors, look for `--portfolio-*` in [global.css](src/app/global.css).
 
-Gutter numbers follow the virtual outline in `EditorExperience.js`. Wrapped rows share a line, and compact sections show representative labels. Folding Additional Experience hides its range and keeps the footer’s line stable.
-
-Set `lastUpdated` in the same file to the date of a meaningful portfolio change, using `YYYY-MM-DD`. The footer displays that date in both modes.
-
-Milestone `icons` can reference a component or an image from `public/`. The timeline uses the [General Assembly profile mark](https://github.com/generalassembly), the [CUNY brand mark](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and the Blender, Udemy, and Terraform marks from [Simple Icons](https://simpleicons.org/).
-
-Feel free to take inspiration for your own portfolio or reach out through the site if you have questions.
+Timeline icon credits are [General Assembly](https://github.com/generalassembly), [CUNY](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and [Simple Icons](https://simpleicons.org/) for Blender, Udemy, and Terraform.

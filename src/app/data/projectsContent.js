@@ -25,15 +25,28 @@ export const projects = [
         highlights: [
             {
                 title: 'Audio pipeline',
-                description: `I built the frontend with **Next.js and React** and the API with **Node.js and Express**.
+                description: `I built the frontend with **Next.js** and **React** and the API with **Node.js** and **Express**.
 
-**PostgreSQL** stores application data, and **Redis queues** run audio jobs in the background. Python and FFmpeg validate tracks and detect tempo and key. Files are stored privately in S3 and accessed through time-limited links.`,
+**PostgreSQL** stores application data, and **Redis** queues run audio jobs in the background. Python and FFmpeg validate tracks and detect tempo and key. Files are stored privately in S3 and accessed through time-limited links.`,
+                termCategories: {
+                    'Next.js': 'frontend',
+                    React: 'frontend',
+                    'Node.js': 'backend',
+                    Express: 'backend',
+                    PostgreSQL: 'backend',
+                    Redis: 'backend',
+                },
             },
             {
                 title: 'Infrastructure and delivery',
                 description: `I use **Docker Compose** for local development and **Terraform** to define AWS infrastructure, including EC2.
 
 **GitHub Actions** runs automated tests. The deployment workflow uses temporary AWS credentials (OIDC), Systems Manager, health checks, and rollback.`,
+                termCategories: {
+                    'Docker Compose': 'cloud',
+                    Terraform: 'cloud',
+                    'GitHub Actions': 'cloud',
+                },
             },
         ],
         links: [

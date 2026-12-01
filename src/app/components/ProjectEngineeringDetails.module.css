@@ -1,26 +1,85 @@
 .terminal {
+    --terminal-canvas: #171230;
+    --terminal-chrome: #1d1740;
+    --terminal-border: #2f2755;
+    --terminal-muted: #8f87ad;
+    --terminal-lavender: #c4a8ff;
+    --terminal-mint: #7ee0b0;
+
     cursor: default;
+    color-scheme: dark;
+    background: var(--terminal-canvas);
+    border-color: var(--terminal-border);
+    color: #e6e0f5;
 }
 
-.terminal a[href] {
+.header {
+    background: var(--terminal-chrome);
+    border-color: var(--terminal-border);
+    color: var(--terminal-muted);
+}
+
+.dot {
+    background: #e0607a;
+}
+
+.dot:nth-child(2) {
+    background: #e0b04a;
+}
+
+.dot:nth-child(3) {
+    background: #5ad68d;
+}
+
+.prompt {
+    color: var(--terminal-muted);
+}
+
+.path {
+    color: var(--terminal-mint);
+}
+
+.delimiter,
+.output strong,
+.output code,
+.output a[href] {
+    color: var(--terminal-lavender);
+}
+
+.output {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+.output strong[data-category='backend'] {
+    color: #4ade9b;
+}
+
+.output strong[data-category='cloud'] {
+    color: #f0b54a;
+}
+
+.output code {
+    background: var(--terminal-chrome);
+}
+
+.output a[href] {
     cursor: pointer;
+    text-decoration: underline;
 }
 
 .terminal ::selection {
     background-color: color-mix(
         in srgb,
-        var(--portfolio-action) 30%,
-        var(--portfolio-panel)
+        var(--terminal-lavender) 30%,
+        var(--terminal-canvas)
     );
-    color: var(--portfolio-ink);
+    color: #fff;
 }
 
 .cursor {
-    background-color: color-mix(
-        in srgb,
-        var(--portfolio-action) 75%,
-        var(--portfolio-subtle)
-    );
+    background-color: var(--terminal-mint);
 }
 
 @media (prefers-reduced-motion: no-preference) {

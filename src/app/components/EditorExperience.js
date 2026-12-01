@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Braces, ChevronRight } from 'lucide-react'
+import { selectionFocusRect } from './editor/selection'
 
 // Ordered source locations for the landmarks in the shared portfolio layout.
 const sections = [
@@ -15,24 +16,28 @@ const sections = [
     {
         id: 'about',
         firstLine: 10,
+        gutterColor: 'blue',
         file: 'aboutContent.js',
         symbol: 'aboutContent',
     },
     {
         id: 'journey',
         firstLine: 25,
+        gutterColor: 'violet',
         file: 'aboutContent.js',
         symbol: 'careerJourney',
     },
     {
         id: 'projects',
         firstLine: 40,
+        gutterColor: 'green',
         file: 'projectsContent.js',
         symbol: 'projects',
     },
     {
         id: 'gamedev',
         firstLine: 89,
+        gutterColor: 'gold',
         file: 'gameDevContent.js',
         symbol: 'gameDevContent',
     },
@@ -64,7 +69,7 @@ export default function EditorExperience({ name, role, featured }) {
     const [active, setActive] = useState(0)
     const paper = useRef(null)
     const numbers = useRef(null)
-    const highlight = useRef(null)
+    const changes = useRef(null)
     const map = useRef(null)
     const mini = useRef(null)
     const viewport = useRef(null)
@@ -101,6 +106,8 @@ export default function EditorExperience({ name, role, featured }) {
         const footerDate = host.querySelector('footer time')
         let rows = []
         let previousLabels = ''
+        const numberLabels = new Map()
+        let activeLabel
         let currentSection = -1
 
         function measure() {
@@ -131,13 +138,11 @@ export default function EditorExperience({ name, role, featured }) {
             const centerRow = ({ top, height }) =>
                 Math.floor((top + height / 2 - rect.top) / step)
             const summaryRect = summary.getBoundingClientRect()
+            const summaryRow = centerRow(summaryRect)
             const bodyRow = rowAt(summaryRect.bottom)
             const afterBody = rowAt(experience.getBoundingClientRect().bottom)
             const blocks = sections.map(({ id, firstLine }, i) => ({
-                row:
-                    id === 'gamedev'
-                        ? centerRow(summaryRect)
-                        : rowAt(starts[i] - y),
+                row: id === 'gamedev' ? summaryRow : rowAt(starts[i] - y),
                 line: firstLine,
             }))
             blocks[0].row = 0
@@ -158,13 +163,46 @@ export default function EditorExperience({ name, role, featured }) {
             )
             rows = makeRows(blocks, count)
             if (!hasGutter.matches) return
-            const labels = rows
-                .map((line, i) => (line === rows[i - 1] ? '' : line))
-                .join('\n')
-            if (labels !== previousLabels) {
-                numbers.current.textContent = labels
-                previousLabels = labels
+            const labels = rows.map((line, i) =>
+                line === rows[i - 1] ? '' : line
+            )
+            const labelText = labels.join('\n')
+            if (labelText !== previousLabels) {
+                const gutter = document.createDocumentFragment()
+                numberLabels.clear()
+                for (const [row, line] of labels.entries()) {
+                    if (row) gutter.append('\n')
+                    if (line === '') continue
+                    const label = document.createElement('span')
+                    label.textContent = line
+                    gutter.append(label)
+                    numberLabels.set(line, label)
+                }
+                numbers.current.replaceChildren(gutter)
+                previousLabels = labelText
             }
+
+            const changeBars = document.createDocumentFragment()
+            for (const [index, { gutterColor }] of sections.entries()) {
+                if (!gutterColor) continue
+                const landmark = landmarks[index]
+                let first, end
+                if (landmark === experience) {
+                    first = summaryRow
+                    // Follow the visible body rows as the disclosure animates.
+                    end = afterBody > bodyRow ? afterBody : first + 1
+                } else {
+                    const heading = landmark.querySelector('h2')
+                    first = rowAt(heading.getBoundingClientRect().top)
+                    end = rowAt(landmark.getBoundingClientRect().bottom) - 1
+                }
+                const bar = document.createElement('span')
+                bar.dataset.color = gutterColor
+                bar.style.setProperty('--row-index', first)
+                bar.style.setProperty('--row-count', Math.max(1, end - first))
+                changeBars.append(bar)
+            }
+            changes.current.replaceChildren(changeBars)
 
             starts.forEach((start, i) => {
                 // The first section includes the header in the whole-page map.
@@ -174,81 +212,23 @@ export default function EditorExperience({ name, role, featured }) {
                 band.style.top = (top / pageHeight) * 100 + '%'
                 band.style.height = ((end - top) / pageHeight) * 100 + '%'
             })
-            mapControl.style.top = origin + 'px'
             viewport.current.style.height =
                 Math.min(1, innerHeight / pageHeight) * 100 + '%'
         }
 
         function updateSelection() {
-            const selection = document.getSelection()
-            const selected = new Uint8Array(rows.length)
-            if (selection && !selection.isCollapsed) {
-                // Clip to the portfolio text so a selection that crosses the
-                // editor chrome never produces bands for decorative elements.
-                const bounds = document.createRange()
-                for (const element of content) {
-                    bounds.selectNodeContents(element)
-                    for (let i = 0; i < selection.rangeCount; i++) {
-                        const range = selection.getRangeAt(i).cloneRange()
-                        if (
-                            range.compareBoundaryPoints(
-                                Range.START_TO_START,
-                                bounds
-                            ) < 0
-                        ) {
-                            range.setStart(
-                                bounds.startContainer,
-                                bounds.startOffset
-                            )
-                        }
-                        if (
-                            range.compareBoundaryPoints(
-                                Range.END_TO_END,
-                                bounds
-                            ) > 0
-                        ) {
-                            range.setEnd(bounds.endContainer, bounds.endOffset)
-                        }
-                        for (const rect of range.getClientRects()) {
-                            if (!rect.width || !rect.height) continue
-                            const top = rect.top + window.scrollY - origin
-                            const center = Math.floor(
-                                (top + rect.height / 2) / step
-                            )
-                            const first = Math.max(
-                                0,
-                                rect.height <= step
-                                    ? center
-                                    : Math.floor(top / step)
-                            )
-                            const end = Math.min(
-                                rows.length,
-                                rect.height <= step
-                                    ? center + 1
-                                    : Math.ceil((top + rect.height) / step)
-                            )
-                            for (let row = first; row < end; row++)
-                                selected[row] = 1
-                        }
-                    }
-                }
+            const focus = selectionFocusRect(content)
+            selectedRow = focus
+                ? Math.floor(
+                      (focus.top + scrollY + focus.height / 2 - origin) / step
+                  )
+                : undefined
+            const label = numberLabels.get(rows[selectedRow])
+            if (label !== activeLabel) {
+                activeLabel?.removeAttribute('data-active')
+                label?.setAttribute('data-active', '')
+                activeLabel = label
             }
-
-            // Paint contiguous runs behind the text. The gutter owns every line
-            // label, including the label for a selected continuation row.
-            const bands = document.createDocumentFragment()
-            selectedRow = undefined
-            for (let row = 0; row < selected.length; row++) {
-                if (!selected[row]) continue
-                const start = row
-                selectedRow ??= start
-                while (selected[row + 1]) row++
-                const band = document.createElement('div')
-                band.style.setProperty('--row-index', start)
-                band.style.setProperty('--row-count', row - start + 1)
-                bands.append(band)
-            }
-            highlight.current.replaceChildren(bands)
         }
 
         function scrollPage(top) {
@@ -361,7 +341,7 @@ export default function EditorExperience({ name, role, featured }) {
                     Math.floor((readingY - origin) / step)
                 )
             )
-            const line = rows[selectedRow ?? readingRow]
+            const line = rows[selectedRow] ?? rows[readingRow]
             if (status.current.textContent !== String(line)) {
                 status.current.textContent = line
                 statusSection.current.textContent =
@@ -450,7 +430,7 @@ export default function EditorExperience({ name, role, featured }) {
                             aria-hidden="true"
                         >
                             <pre ref={numbers} className="editor-numbers" />
-                            <div ref={highlight} className="editor-highlight" />
+                            <div ref={changes} className="editor-changes" />
                             <pre className="editor-code">
                                 <span>const</span>
                                 {' profile = {\n  name: '}

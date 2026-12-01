@@ -40,11 +40,7 @@ html:has(.editor-chrome) body::after {
 
 .editor-chrome {
     --edge-pad: max(0.75rem, env(safe-area-inset-left));
-    background: color-mix(
-        in srgb,
-        var(--portfolio-violet-tint) 42%,
-        var(--portfolio-canvas)
-    );
+    background: var(--portfolio-chrome);
     color: var(--portfolio-subtle);
 }
 
@@ -194,7 +190,7 @@ html:has(.editor-chrome) body::after {
 }
 
 .editor-changes [data-color='green'] {
-    background: light-dark(#1d7f55, #4ade9b);
+    background: var(--portfolio-green-ink);
 }
 
 .editor-changes [data-color='gold'] {

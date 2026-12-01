@@ -29,25 +29,26 @@
     color-scheme: light dark;
     --page-max: 64rem;
     --portfolio-leading: 1.5rem;
-    --portfolio-canvas: light-dark(#f4f5f7, #0c0509);
-    --portfolio-panel: light-dark(#ffffff, #1b1a28);
-    --portfolio-ink: light-dark(#201a2b, #f5effb);
-    --portfolio-subtle: light-dark(#5e566a, #bbb0c7);
-    --portfolio-line: light-dark(#ded8e7, #393045);
-    --portfolio-action: light-dark(#6b4fa8, #c7aedd);
-    --portfolio-on-action: light-dark(#ffffff, #211337);
-    --portfolio-violet-ink: light-dark(#593987, #d2b9f7);
-    --portfolio-violet-tint: light-dark(#eee7f7, #2a2040);
-    --portfolio-violet-line: light-dark(#cfc0e3, #5d447d);
-    --portfolio-teal-ink: light-dark(#285e57, #9ed5c8);
-    --portfolio-teal-tint: light-dark(#eaf4f1, #203335);
-    --portfolio-teal-line: light-dark(#bdd9d1, #365c56);
-    --portfolio-gold-ink: light-dark(#73541f, #e3c582);
-    --portfolio-gold-tint: light-dark(#f8f1e4, #352b22);
-    --portfolio-gold-line: light-dark(#e4d3ae, #655135);
-    --portfolio-green-ink: light-dark(#1d6747, #a0ddb9);
-    --portfolio-green-tint: light-dark(#e9f5ee, #203329);
-    --portfolio-green-line: light-dark(#b6d9c3, #426956);
+    --portfolio-canvas: light-dark(#fbfafd, #070509);
+    --portfolio-chrome: light-dark(#f0ecf8, #110d18);
+    --portfolio-panel: light-dark(#ffffff, #15111e);
+    --portfolio-ink: light-dark(#120d1f, #fbf8ff);
+    --portfolio-subtle: light-dark(#4d4463, #c0b8d0);
+    --portfolio-line: light-dark(#d6cde6, #322a44);
+    --portfolio-action: light-dark(#5a3db0, #bfa1ff);
+    --portfolio-on-action: light-dark(#ffffff, #190b30);
+    --portfolio-violet-ink: light-dark(#4a2c8c, #dcc6ff);
+    --portfolio-violet-tint: light-dark(#efe9fa, #281d42);
+    --portfolio-violet-line: light-dark(#cfc0ec, #6a50a0);
+    --portfolio-teal-ink: light-dark(#17524a, #a8e0d2);
+    --portfolio-teal-tint: light-dark(#e3f3ef, #17302f);
+    --portfolio-teal-line: light-dark(#aed5cb, #2f5a55);
+    --portfolio-gold-ink: light-dark(#5f4010, #f0d38a);
+    --portfolio-gold-tint: light-dark(#f8eed9, #30261a);
+    --portfolio-gold-line: light-dark(#deca98, #6b5530);
+    --portfolio-green-ink: light-dark(#135a3a, #aee6c4);
+    --portfolio-green-tint: light-dark(#e0f2e7, #172d22);
+    --portfolio-green-line: light-dark(#a8d3b8, #3a6650);
 }
 
 :root[data-theme='light'] {
@@ -272,7 +273,7 @@
     .project-card {
         display: flex;
         flex-direction: column;
-        box-shadow: 0 2px 4px rgb(24 14 36 / 4%);
+        box-shadow: 0 1px 2px light-dark(#120d1f14, transparent);
     }
 
     .project-image {

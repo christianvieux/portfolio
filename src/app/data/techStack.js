@@ -1,4 +1,4 @@
-import { Boxes, Database, GitPullRequest, Layers } from 'lucide-react'
+import { Boxes, Braces, Database, GitPullRequest, Layers, Zap } from 'lucide-react'
 import AWSIcon from '../Icons/AWS'
 import BootstrapIcon from '../Icons/BootStrap'
 import DjangoIcon from '../Icons/DjangoREST'
@@ -34,6 +34,18 @@ export const technologies = {
         url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
         label: 'JavaScript',
         icon: JavaScriptIcon,
+        variant: 'frontend',
+    },
+    typescript: {
+        url: 'https://www.typescriptlang.org/',
+        label: 'TypeScript',
+        icon: Braces,
+        variant: 'frontend',
+    },
+    ejs: {
+        url: 'https://ejs.co/',
+        label: 'EJS',
+        icon: Braces,
         variant: 'frontend',
     },
     html: {
@@ -89,6 +101,12 @@ export const technologies = {
         url: 'https://www.python.org/',
         label: 'Python',
         icon: PythonIcon,
+        variant: 'backend',
+    },
+    fastapi: {
+        url: 'https://fastapi.tiangolo.com/',
+        label: 'FastAPI',
+        icon: Zap,
         variant: 'backend',
     },
     dotnet: {

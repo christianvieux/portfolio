@@ -21,6 +21,7 @@ export default function ProjectCard({ project }) {
         development,
         featured,
         thumbnail,
+        thumbnailAlt = `${title} application screenshot`,
         description,
         contribution,
         highlights,
@@ -36,13 +37,19 @@ export default function ProjectCard({ project }) {
             className={`project-card h-full min-w-0 overflow-hidden rounded-xl border bg-panel ${featured ? 'border-violet-line' : 'border-line'}`}
         >
             <div className="project-image">
-                <Image
-                    src={thumbnail}
-                    alt={`${title} application screenshot`}
-                    fill
-                    sizes="(min-width: 1024px) 330px, (min-width: 768px) 352px, (min-width: 640px) 46vw, (min-width: 400px) 352px, calc(100vw - 2rem)"
-                    className="object-contain"
-                />
+                {thumbnail ? (
+                    <Image
+                        src={thumbnail}
+                        alt={thumbnailAlt}
+                        fill
+                        sizes="(min-width: 1024px) 330px, (min-width: 768px) 352px, (min-width: 640px) 46vw, (min-width: 400px) 352px, calc(100vw - 2rem)"
+                        className="object-contain"
+                    />
+                ) : (
+                    <div className="grid h-full place-items-center text-subtle">
+                        <Code size={40} aria-hidden="true" />
+                    </div>
+                )}
                 <ProjectStatus hosting={hosting} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-4">

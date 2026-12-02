@@ -216,6 +216,79 @@ const catalog = [
         ],
         tech: ['next', 'dotnet', 'postgres', 'aws'],
     },
+    {
+        id: 'appcheck',
+        development: { from: '2026-06', through: '2026-06-15' },
+        hosting: { kind: 'showcase' },
+        title: 'AppCheck',
+        context: 'Solo project',
+        description:
+            'An in-development **smoke testing tool** for checking how deployed APIs respond after a release.',
+        contribution:
+            'Built the test runner and suite API, and added Supabase sign-in to the React app.',
+        highlights: [
+            {
+                title: 'Response checks',
+                description:
+                    'The FastAPI runner sends HTTP requests with a timeout and checks the response status and JSON fields against saved expectations.',
+            },
+            {
+                title: 'Saved tests and runs',
+                description:
+                    'The API organizes tests into suites for a project and target. It records results so developers can see which checks failed.',
+            },
+        ],
+        links: [
+            {
+                label: 'App Code',
+                url: 'https://github.com/christianvieux/appcheck-web',
+            },
+            {
+                label: 'API Code',
+                url: 'https://github.com/christianvieux/appcheck-api/tree/database-save-feature',
+            },
+        ],
+        tech: ['react', 'typescript', 'python', 'fastapi'],
+    },
+    {
+        id: 'company-website',
+        development: { from: '2025-03', through: '2025-05-25' },
+        hosting: { kind: 'showcase' },
+        title: 'Company Website',
+        context: 'General Assembly project',
+        thumbnail: '/company-website.webp',
+        description:
+            'A **server-rendered website** for a fictional company, with staff profiles and a past-work catalog.',
+        contribution:
+            'Built reusable EJS layouts and Express routes for the main pages and individual staff and work entries.',
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/christianvieux/company-web-site-lab',
+            },
+        ],
+        tech: ['node', 'express', 'ejs'],
+    },
+    {
+        id: 'landscaper-game',
+        development: { from: '2025-04', through: '2025-04-23' },
+        hosting: { kind: 'showcase' },
+        title: 'Landscaper Game',
+        context: 'General Assembly project',
+        thumbnail: '/landscaper-game.webp',
+        thumbnailAlt: 'The Landscaper Game tool shop in a terminal',
+        description:
+            'A **Python terminal game** about growing a landscaping business one lawn at a time.',
+        contribution:
+            'Built the menu, earnings and inventory system, and tool upgrades that unlock better-paying jobs.',
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/christianvieux/landscaper-lab',
+            },
+        ],
+        tech: ['python'],
+    },
 ]
 
 export const projects = catalog.toSorted(

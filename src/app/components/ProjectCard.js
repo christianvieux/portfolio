@@ -5,6 +5,7 @@ import Chip from './Chip'
 import MarkdownText from './MarkdownText'
 import ProjectEngineeringDetails from './ProjectEngineeringDetails'
 import ProjectModal from './ProjectModal'
+import ProjectOrigin from './ProjectOrigin'
 import { TechnologyList } from './TechStack'
 
 const developmentDate = new Intl.DateTimeFormat('en-US', {
@@ -17,7 +18,8 @@ export default function ProjectCard({ project }) {
     const {
         id,
         title,
-        context,
+        origin,
+        contributionType,
         development,
         featured,
         thumbnail,
@@ -64,10 +66,15 @@ export default function ProjectCard({ project }) {
                             icon={Video}
                         />
                     )}
-                    {context}
+                    <ProjectOrigin
+                        origin={origin}
+                        contributionType={contributionType}
+                    />
                     <span
                         className={
-                            context ? 'border-l border-line pl-2' : undefined
+                            (origin || contributionType)
+                                ? 'border-l border-line pl-2'
+                                : undefined
                         }
                     >
                         {developmentDate.formatRange(
@@ -117,7 +124,9 @@ export default function ProjectCard({ project }) {
                             <a
                                 key={url}
                                 href={url}
-                                aria-label={`${label} for ${title}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${label} for ${title} (opens in a new tab)`}
                                 className="portfolio-link"
                             >
                                 <Code size={16} aria-hidden="true" />

@@ -310,6 +310,7 @@ html:has(.editor-chrome) #portfolio-document :is(img, svg, .journey-marker) {
         top: var(--row);
         right: max(2rem, (100% - var(--page-max)) / 2);
         width: var(--code-column);
+        white-space: pre-wrap;
         overflow: hidden;
         color: var(--portfolio-subtle);
         opacity: 0.44;

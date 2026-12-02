@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import GameDevCard from '../components/GameDevCard'
+import MarkdownText from '../components/MarkdownText'
 import { gameDevContent } from '../data/gameDevContent'
 
 export default function GameDevSection() {
@@ -28,9 +29,9 @@ export default function GameDevSection() {
                         <h3 className="mb-1.5 text-lg font-semibold">
                             Game development
                         </h3>
-                        <p className="mb-4 max-w-[65ch] text-sm leading-relaxed text-subtle">
+                        <MarkdownText className="mb-4 max-w-[65ch]">
                             {gameDevContent.description}
-                        </p>
+                        </MarkdownText>
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {gameDevContent.projects.map((project) => (
                                 <GameDevCard

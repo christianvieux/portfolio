@@ -4,19 +4,19 @@ export const projectStatusEndpoint =
 const catalog = [
     {
         id: 'trackfusionweb',
-        displayPriority: 1,
+        origin: 'independent',
+        contributionType: 'solo',
         development: { from: '2024-12', through: '2026-11-15' },
         hosting: {
             kind: 'permanent',
             url: 'https://trackfusionweb.vercel.app/home',
         },
         title: 'TrackFusionWeb',
-        context: 'Solo project',
         featured: true,
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083627/TrackFusionWeb_Thumbnail_ce0rsv.png',
         description:
-            'A **music-sharing app** for uploading, discovering, and streaming tracks.',
+            'An audio-sharing platform where people can upload, discover, and queue everything from instrumental tracks to sound effects. I designed the upload workflow to process audio in the background and detect tempo and key where applicable.',
         demo: {
             available: false,
             url: 'https://christianvieux-public-files.s3.us-east-1.amazonaws.com/videos/Demo_Video_trackfusionweb.mp4',
@@ -82,6 +82,8 @@ const catalog = [
     },
     {
         id: 'chapterlist',
+        origin: 'general-assembly',
+        contributionType: 'team',
         development: { from: '2025-04', through: '2025-05-06' },
         featured: true,
         hosting: {
@@ -90,12 +92,12 @@ const catalog = [
             url: 'https://reading.projects.christianvieuxdev.com/',
         },
         title: 'ChapterList',
-        context: 'Team of four',
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748974579/Portfolio/km8uqjtm5kwy3bbpjo0v.jpg',
-        description: 'Track books, manage reading lists, and share reviews.',
+        description:
+            'A team-built reading tracker that gives readers one place to organize their books and share reviews.',
         contribution:
-            'Led **AWS deployment and infrastructure setup** on the backend team.',
+            'I worked on the backend and led the AWS setup and deployment.',
         links: [
             {
                 label: 'App Code',
@@ -110,6 +112,8 @@ const catalog = [
     },
     {
         id: 'quotefolio',
+        origin: 'general-assembly',
+        contributionType: 'team',
         development: { from: '2025-04', through: '2025-04-17' },
         featured: true,
         hosting: {
@@ -118,13 +122,12 @@ const catalog = [
             url: 'https://quotes.projects.christianvieuxdev.com/',
         },
         title: 'QuoteFolio',
-        context: 'Team of three',
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748975242/Portfolio/gkoneomahh2e89fwewhe.jpg',
         description:
-            'Post personal or famous quotes and discover what others have shared.',
+            'A team project where people can share their own words or a favorite quotation and browse posts from others.',
         contribution:
-            'Worked on authentication, quote management, and AWS deployment.',
+            'I contributed to sign-in, quote management, and the AWS deployment.',
         links: [
             {
                 label: 'App Code',
@@ -139,6 +142,8 @@ const catalog = [
     },
     {
         id: 'recipes',
+        origin: 'general-assembly',
+        contributionType: 'solo',
         development: { from: '2025-03', through: '2025-06-07' },
         featured: true,
         hosting: {
@@ -147,13 +152,10 @@ const catalog = [
             url: 'https://recipes.projects.christianvieuxdev.com/',
         },
         title: 'Recipes',
-        context: 'Solo project',
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748975732/Portfolio/iklyn9daqvpsurmamior.jpg',
         description:
-            'Share recipes, leave comments, and organize personal collections.',
-        contribution:
-            'Built the accounts, recipe management, and commenting features.',
+            'A recipe-sharing site where home cooks can publish recipes, organize collections, and leave comments. I used the project to practice connecting user accounts and editable content to a database.',
         links: [
             {
                 label: 'Source Code',
@@ -164,24 +166,36 @@ const catalog = [
     },
     {
         id: 'project-hosting-manager',
-        displayPriority: 2,
+        origin: 'independent',
+        contributionType: 'solo',
         development: { from: '2026-11', through: '2026-12-01' },
         title: 'Project Hosting Manager',
         featured: true,
         hosting: { kind: 'showcase' },
         thumbnail: '/phm-console.png',
         description:
-            'Run approved applications on demand on a shared **EC2** host that shuts down after the last session ends.',
+            'I built the system that powers three portfolio demos on one shared server. By starting it on demand and shutting it down after the last session, the estimated monthly AWS hosting cost drops from $20.32 to $3.72 at 100 server hours, **about 82% lower** than running the same setup continuously.',
         highlights: [
             {
-                title: 'Release verification',
-                description:
-                    'The TypeScript control plane pins each session to a reviewed contract and Docker image archive. The host verifies the release before starting the application.',
+                title: 'Why I built it',
+                description: `I was spending about $30 a month to keep the previous hosting instance running. I wanted visitors to be able to try the demos at any time, so I built a system that starts one shared server when a demo is requested.`,
             },
             {
-                title: 'Session lifecycle',
-                description:
-                    'The visitor launcher waits for readiness. Each application has its own idle and maximum runtime limits, and the local operator console manages releases and sessions.',
+                title: 'From launch to shutdown',
+                description: `**Start demo** → Wake the server if needed → Verify and start the approved release
+
+**Health check passes** → Open the app for the visitor
+
+**Idle or time limit reached** → Stop the app → Shut down the server after the last session ends
+
+I use a local console to manage releases and sessions. The **TypeScript** controller ties each launch to a reviewed configuration and **Docker** image. The host verifies the release before starting it.`,
+                termCategories: { TypeScript: 'backend', Docker: 'cloud' },
+            },
+            {
+                title: 'What it makes possible',
+                description: `ChapterList, QuoteFolio, and Recipes share one hosting setup. Visitors can follow startup progress and enter each app once it is ready. Automatic shutdown removes the need for me to stop demos by hand.
+
+The estimate compares the same AWS setup at 730 hours and 100 hours per month, including startup and shutdown time. It includes the server, public IP address, storage, and supporting AWS services under modeled traffic. The actual bill depends on usage.`,
             },
         ],
         links: [
@@ -194,16 +208,16 @@ const catalog = [
     },
     {
         id: 'file-sharing',
+        contributionType: 'solo',
         development: { from: '2025-05', through: '2025-05-21' },
         hosting: { kind: 'showcase' },
         title: 'File Sharing App',
-        context: 'Solo project',
         thumbnail:
             'https://res.cloudinary.com/dqbydfphk/image/upload/v1748972079/Portfolio/ctyk94f2ctcgk6hzlfmq.jpg',
         description:
-            'Upload and manage files, then share them through **links that expire**.',
+            'A file manager for uploading files and sharing them through links that expire.',
         contribution:
-            'Built the Next.js interface and .NET API with AWS-backed storage.',
+            'I built the web interface and the service that stores the files on AWS and creates the sharing links.',
         links: [
             {
                 label: 'App Code',
@@ -218,14 +232,15 @@ const catalog = [
     },
     {
         id: 'appcheck',
+        origin: 'independent',
+        contributionType: 'solo',
         development: { from: '2026-06', through: '2026-06-15' },
         hosting: { kind: 'showcase' },
         title: 'AppCheck',
-        context: 'Solo project',
         description:
-            'An in-development **smoke testing tool** for checking how deployed APIs respond after a release.',
+            'AppCheck helps developers spot problems after a release by replaying saved API requests and recording which responses differ from expectations.',
         contribution:
-            'Built the test runner and suite API, and added Supabase sign-in to the React app.',
+            'I built the test runner and added sign-in to the web interface, which is still in development.',
         highlights: [
             {
                 title: 'Response checks',
@@ -252,15 +267,14 @@ const catalog = [
     },
     {
         id: 'company-website',
+        origin: 'general-assembly',
+        contributionType: 'solo',
         development: { from: '2025-03', through: '2025-05-25' },
         hosting: { kind: 'showcase' },
         title: 'Company Website',
-        context: 'General Assembly project',
         thumbnail: '/company-website.webp',
         description:
-            'A **server-rendered website** for a fictional company, with staff profiles and a past-work catalog.',
-        contribution:
-            'Built reusable EJS layouts and Express routes for the main pages and individual staff and work entries.',
+            'A fictional company website I made during General Assembly to practice server-side development. I used Express routes and reusable EJS templates to generate staff profiles and project pages from shared data.',
         links: [
             {
                 label: 'Source Code',
@@ -271,16 +285,15 @@ const catalog = [
     },
     {
         id: 'landscaper-game',
+        origin: 'general-assembly',
+        contributionType: 'solo',
         development: { from: '2025-04', through: '2025-04-23' },
         hosting: { kind: 'showcase' },
         title: 'Landscaper Game',
-        context: 'General Assembly project',
         thumbnail: '/landscaper-game.webp',
         thumbnailAlt: 'The Landscaper Game tool shop in a terminal',
         description:
-            'A **Python terminal game** about growing a landscaping business one lawn at a time.',
-        contribution:
-            'Built the menu, earnings and inventory system, and tool upgrades that unlock better-paying jobs.',
+            'A Python terminal game where players mow lawns to earn money and buy better tools. I used it to practice functions, lists, and conditions while tracking the player’s cash and equipment.',
         links: [
             {
                 label: 'Source Code',
@@ -289,11 +302,76 @@ const catalog = [
         ],
         tech: ['python'],
     },
+    {
+        id: 'video-game-library',
+        origin: 'general-assembly',
+        contributionType: 'solo',
+        development: { from: '2025-03', through: '2025-03-27' },
+        hosting: { kind: 'showcase' },
+        title: 'Video Game Library',
+        thumbnail: '/video-game-library.webp',
+        thumbnailAlt: 'The form for adding a game to Video Game Library',
+        description:
+            'A collection manager for adding, editing, rating, and browsing video games by platform or genre. At General Assembly, I used it to practice validating form input and saving records in MongoDB.',
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/christianvieux/video-game-library-app-lab',
+            },
+        ],
+        tech: ['node', 'express', 'mongo', 'ejs'],
+    },
+    {
+        id: 'when-trees-attack',
+        origin: 'general-assembly',
+        contributionType: 'team',
+        development: { from: '2025-03', through: '2025-03-19' },
+        hosting: { kind: 'showcase' },
+        title: 'When Trees Attack',
+        thumbnail: '/when-trees-attack.webp',
+        thumbnailAlt: 'The When Trees Attack tutorial inside a handheld console frame',
+        description:
+            'A team project from General Assembly where players choose a level and battle enemies in the browser. I created the tutorial and level-selection layouts and refined the battle screen styling.',
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/Rachel1731/GA-New-Game',
+            },
+        ],
+        tech: ['html', 'javascript'],
+    },
+    {
+        id: 'space-station-escape',
+        origin: 'general-assembly',
+        contributionType: 'solo',
+        development: { from: '2025-02', through: '2025-02-25' },
+        hosting: { kind: 'showcase' },
+        title: 'Space Station Escape',
+        thumbnail: '/space-station-escape.webp',
+        thumbnailAlt: 'A terminal session offering a choice between the control room and laboratory',
+        description:
+            'A terminal adventure about escaping a damaged space station. I used it to practice branching logic and tracking game state, so the player’s choices and inventory determine which routes open up.',
+        links: [
+            {
+                label: 'Source Code',
+                url: 'https://github.com/christianvieux/choose-your-own-adventure-lab',
+            },
+        ],
+        tech: ['node', 'javascript'],
+    },
 ]
+
+function catalogGroup({ id, hosting }) {
+    if (id === 'trackfusionweb') return 0
+    if (hosting.kind !== 'showcase') return 1
+    if (id === 'project-hosting-manager') return 2
+    if (id === 'appcheck') return 3
+    return 4
+}
 
 export const projects = catalog.toSorted(
     (left, right) =>
-        (left.displayPriority ?? Infinity) -
-            (right.displayPriority ?? Infinity) ||
-        right.development.through.localeCompare(left.development.through)
+        catalogGroup(left) - catalogGroup(right) ||
+        right.development.through.localeCompare(left.development.through) ||
+        left.id.localeCompare(right.id)
 )

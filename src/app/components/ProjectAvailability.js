@@ -26,12 +26,14 @@ const states = {
     maintenance: ['Maintenance', CirclePause, 'View status'],
     not_published: ['Unpublished', CirclePause],
     failed: ['Failed', TriangleAlert, 'View startup', 'failed'],
+    checking: ['Checking…', Clock, 'Visit demo'],
     unknown: ['Unknown', CircleHelp, 'Visit demo'],
 }
 
 function useAvailability(hosting) {
     const statuses = useContext(ProjectStatuses)
     if (hosting.kind !== 'on-demand') return states[hosting.kind]
+    if (!statuses) return states.checking
     const status = statuses[hosting.projectId]
     switch (status?.state) {
         case 'online':
@@ -66,7 +68,9 @@ export function ProjectAction({ hosting, title }) {
     return (
         <a
             href={hosting.url}
-            aria-label={`${action} for ${title}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${action} for ${title} (opens in a new tab)`}
             className="portfolio-link project-action"
             data-tone={tone}
         >

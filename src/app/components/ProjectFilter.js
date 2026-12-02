@@ -10,7 +10,7 @@ const categories = [
     ['showcase', 'Showcase only'],
 ]
 
-export default function ProjectFilter({ filters, entries, statusUrl }) {
+export default function ProjectFilter({ filters, entries }) {
     const [category, setCategory] = useState('all')
     const [technology, setTechnology] = useState('all')
     const grid = useRef(null)
@@ -21,7 +21,7 @@ export default function ProjectFilter({ filters, entries, statusUrl }) {
             (technology === 'all' || filters.includes(technology))
     )
     const showStatuses = visibleEntries.some(({ managed }) => managed)
-    const statuses = useProjectStatuses(showStatuses ? statusUrl : null, grid)
+    const statuses = useProjectStatuses(showStatuses, grid)
 
     return (
         <>

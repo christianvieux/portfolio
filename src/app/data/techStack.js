@@ -1,4 +1,5 @@
 import { Boxes, Braces, Database, GitPullRequest, Layers, Zap } from 'lucide-react'
+import Image from 'next/image'
 import AWSIcon from '../Icons/AWS'
 import BootstrapIcon from '../Icons/BootStrap'
 import DjangoIcon from '../Icons/DjangoREST'
@@ -8,6 +9,7 @@ import ExpressIcon from '../Icons/Express'
 import GitIcon from '../Icons/Git'
 import HTML5Icon from '../Icons/HTML5'
 import JavaScriptIcon from '../Icons/JavaScript'
+import LuaIcon from '../Icons/Lua'
 import MongoDBIcon from '../Icons/MongoDB'
 import NextIcon from '../Icons/Nextjs'
 import NodeIcon from '../Icons/Nodejs'
@@ -17,7 +19,23 @@ import ReactIcon from '../Icons/React'
 import TailwindCSSIcon from '../Icons/TailwindCSS'
 import VercelIcon from '../Icons/Vercel'
 
+function BlenderIcon(props) {
+    return <Image src="/blender.svg" alt="" width={12} height={12} {...props} />
+}
+
 export const technologies = {
+    blender: {
+        url: 'https://docs.blender.org/manual/en/latest/',
+        label: 'Blender',
+        icon: BlenderIcon,
+        variant: 'cloud',
+    },
+    lua: {
+        url: 'https://www.lua.org/',
+        label: 'Lua',
+        icon: LuaIcon,
+        variant: 'frontend',
+    },
     react: {
         url: 'https://react.dev/',
         label: 'React',

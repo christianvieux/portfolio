@@ -1,11 +1,12 @@
 export const gameDevContent = {
     description:
-        'I started programming through game development. I used Lua to build gameplay and movement systems, and created animations to make the controls feel responsive.',
+        'Game development is where I learned to program. **Lua was my first programming language**, and I reached an intermediate level by building gameplay systems and user interfaces and creating animations for games. I also took on **client commissions** on the side, where I learned to clarify what clients needed and adapt my work to fit. Those early projects laid the foundation for my work as a software developer.',
     projects: [
         {
             title: 'Monster Animation System',
             period: 'Apr 2023',
             role: 'Animator',
+            tech: ['blender'],
             description:
                 'Animated fantasy characters throwing objects and swinging heavy weapons.',
             thumbnail:
@@ -27,6 +28,7 @@ export const gameDevContent = {
             title: 'Horse Movement System',
             period: 'Apr 2023',
             role: 'Scripter',
+            tech: ['lua'],
             description:
                 'Scripted a movement system with transitions between idle, walking, running, and jumping.',
             thumbnail:
@@ -48,6 +50,7 @@ export const gameDevContent = {
             title: 'Dog Character Movement',
             period: 'Sep 2022',
             role: 'Scripter & Animator',
+            tech: ['lua', 'blender'],
             description:
                 'Scripted and animated a dog character’s movement, including crouching, sprinting, and swimming.',
             thumbnail:

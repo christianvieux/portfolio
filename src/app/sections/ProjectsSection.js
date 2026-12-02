@@ -1,6 +1,6 @@
 import ProjectCard from '../components/ProjectCard'
 import ProjectFilter from '../components/ProjectFilter'
-import { projects, projectStatusEndpoint } from '../data/projectsContent'
+import { projects } from '../data/projectsContent'
 import { technologies } from '../data/techStack'
 
 const usedTechnologies = new Set(projects.flatMap((project) => project.tech))
@@ -20,12 +20,6 @@ export default function ProjectsSection() {
         card: <ProjectCard project={project} />,
     }))
 
-    const projectIds = projects
-        .filter(({ hosting }) => hosting.kind === 'on-demand')
-        .map(({ hosting }) => hosting.projectId)
-    const statusUrl = new URL(projectStatusEndpoint)
-    statusUrl.searchParams.set('ids', projectIds.join(','))
-
     return (
         <section
             id="projects"
@@ -38,7 +32,6 @@ export default function ProjectsSection() {
             <ProjectFilter
                 filters={filters}
                 entries={entries}
-                statusUrl={projectIds.length ? statusUrl.href : null}
             />
         </section>
     )

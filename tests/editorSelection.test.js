@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+    makeRows,
     paperBox,
     selectionGaps,
     selectionLine,
@@ -11,6 +12,20 @@ const left = { left: 20, right: 80, top: 21, bottom: 51 }
 const right = { left: 300, right: 380, top: 21, bottom: 51 }
 const gap = { ...left, left: 80, right: 300 }
 const empty = () => []
+
+test('rows remain consecutive from Projects to the footer as the layout grows', () => {
+    const anchors = [
+        { row: 0, line: 1 },
+        { row: 35, line: 40 },
+    ]
+    for (const count of [55, 135, 171]) {
+        const rows = makeRows(anchors, count)
+        assert.deepEqual(
+            rows.slice(35),
+            Array.from({ length: count - 35 }, (_, i) => 40 + i)
+        )
+    }
+})
 
 test('the gutter is inactive without a selection endpoint', () => {
     assert.equal(selectionLine([10, 11, 12], null, step), undefined)

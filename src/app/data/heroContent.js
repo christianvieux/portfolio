@@ -9,7 +9,7 @@ export const heroContent = {
     title,
     introduction: 'I build web apps and the systems behind them.',
     image: {
-        src: 'https://res.cloudinary.com/dqbydfphk/image/upload/v1775795961/ChristianV_PFP_2026_April_eiknbd.png',
+        src: 'https://res.cloudinary.com/dqbydfphk/image/upload/v1796411739/christianvieux_portfolio-profile-picture_12-2026_ykgeaq.jpg',
         alt: name,
     },
 }

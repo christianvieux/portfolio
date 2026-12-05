@@ -6,6 +6,7 @@ import { heroContent } from '../data/heroContent'
 
 export default function HeroSection() {
     const { name, title, introduction, image, availability } = heroContent
+    const { resumeUrl } = contactContent
 
     return (
         <section
@@ -44,8 +45,9 @@ export default function HeroSection() {
             >
                 <a
                     className="action action-primary"
-                    href={contactContent.resume}
-                    download={`${name.trim().replace(/\s+/g, '-')}-Resume.pdf`}
+                    href={resumeUrl ?? undefined}
+                    role={resumeUrl ? undefined : 'link'}
+                    aria-disabled={resumeUrl ? undefined : true}
                 >
                     <Download size={17} aria-hidden="true" />
                     Download Resume

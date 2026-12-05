@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Braces, ChevronRight } from 'lucide-react'
 import { readTextSelection } from './editor/selection'
 import {
+    makeRows,
     occupiedTextAndSurfaces,
     selectionGaps,
     selectionLine,
@@ -42,33 +43,11 @@ const sections = [
     },
     {
         id: 'gamedev',
-        firstLine: 89,
         gutterColor: 'gold',
         file: 'gameDevContent.js',
         symbol: 'gameDevContent',
     },
 ]
-
-// This virtual outline belongs to the portfolio. Its line addresses survive reflow.
-const experienceBodyLine = 90
-const closingLine = 114
-const footerLine = 115
-
-// One entry per screen row. A wrapped logical line only needs its number printed once.
-function makeRows(blocks, count) {
-    const rows = []
-    for (const [index, block] of blocks.entries()) {
-        const next = blocks[index + 1]
-        const end = next?.row ?? count
-        const length = block.fullRows ?? end - block.row
-        const lineCount = (next?.line ?? block.line + 1) - block.line
-        for (let row = block.row; row < end; row++) {
-            const offset = Math.floor(((row - block.row) * lineCount) / length)
-            rows[row] = block.line + Math.min(offset, lineCount - 1)
-        }
-    }
-    return rows
-}
 
 export default function EditorExperience({ name, role, featured }) {
     const [host, setHost] = useState(null)
@@ -111,9 +90,10 @@ export default function EditorExperience({ name, role, featured }) {
         let needsMeasure = true
         const experience = document.getElementById('gamedev')
         const summary = experience.querySelector('summary')
-        const body = summary.nextElementSibling
         const footerDate = host.querySelector('footer time')
         let rows = []
+        let sectionLines = []
+        let footerLine
         let previousLabels = ''
         const numberLabels = new Map()
         let activeLabel
@@ -140,8 +120,7 @@ export default function EditorExperience({ name, role, featured }) {
                 return
             }
             const count = Math.ceil(height / step)
-            // Pick the row containing each boundary. The body has zero visible rows
-            // when folded. While animating, reveal lines against its unfolded height.
+            // Pick the row containing each boundary in the visible layout.
             const rowAt = (top) =>
                 Math.min(
                     count,
@@ -153,27 +132,23 @@ export default function EditorExperience({ name, role, featured }) {
             const summaryRow = centerRow(summaryRect)
             const bodyRow = rowAt(summaryRect.bottom)
             const afterBody = rowAt(experience.getBoundingClientRect().bottom)
-            const blocks = sections.map(({ id, firstLine }, i) => ({
-                row: id === 'gamedev' ? summaryRow : rowAt(starts[i] - y),
-                line: firstLine,
-            }))
-            blocks[0].row = 0
-            blocks.push(
-                {
-                    row: bodyRow,
-                    line: experienceBodyLine,
-                    fullRows: Math.max(1, Math.round(body.scrollHeight / step)),
-                },
-                { row: afterBody, line: closingLine },
-                {
-                    row: Math.max(
-                        afterBody,
-                        centerRow(footerDate.getBoundingClientRect())
-                    ),
-                    line: footerLine,
-                }
+            const sectionRows = starts.map((start, i) => {
+                if (i === 0) return 0
+                return landmarks[i] === experience
+                    ? summaryRow
+                    : rowAt(start - y)
+            })
+            // Project rows grow with the catalog, filters, and wrapping.
+            const anchors = sections.flatMap(({ firstLine }, i) =>
+                firstLine ? [{ row: sectionRows[i], line: firstLine }] : []
             )
-            rows = makeRows(blocks, count)
+            rows = makeRows(anchors, count)
+            sectionLines = sectionRows.map((row) => rows[row])
+            const footerRow = Math.max(
+                afterBody,
+                centerRow(footerDate.getBoundingClientRect())
+            )
+            footerLine = rows[Math.min(footerRow, count - 1)]
             if (!hasGutter.matches) return
             const labels = rows.map((line, i) =>
                 line === rows[i - 1] ? '' : line
@@ -364,15 +339,15 @@ export default function EditorExperience({ name, role, featured }) {
                 )
             )
             const line = selectedLine ?? rows[readingRow]
-            if (status.current.textContent !== String(line)) {
+            if (status.current.textContent !== String(line))
                 status.current.textContent = line
-                statusSection.current.textContent =
-                    line === footerLine
-                        ? 'footer'
-                        : sections.findLast(
-                              ({ firstLine }) => firstLine <= line
-                          ).symbol
-            }
+            const symbol =
+                line >= footerLine
+                    ? 'footer'
+                    : sections.findLast((_, i) => sectionLines[i] <= line)
+                          .symbol
+            if (statusSection.current.textContent !== symbol)
+                statusSection.current.textContent = symbol
         }
 
         function schedule() {

@@ -309,6 +309,22 @@
         grid-template-columns: minmax(0, 22rem);
     }
 
+    @media (width < 640px) {
+        .project-grid:has(> :nth-child(2)) {
+            grid-auto-flow: column;
+            grid-template-columns: none;
+            grid-auto-columns: min(22rem, calc(100% - 2rem));
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 0.5rem;
+        }
+
+        .project-grid > * {
+            scroll-snap-align: start;
+        }
+    }
+
     @media (min-width: 640px) {
         .project-grid {
             grid-template-columns: repeat(2, minmax(0, 22rem));

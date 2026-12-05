@@ -77,10 +77,12 @@ export default function ProjectCard({ project }) {
                                 : undefined
                         }
                     >
-                        {developmentDate.formatRange(
-                            new Date(development.from),
-                            new Date(development.through)
-                        )}
+                        {development.ongoing
+                            ? `${developmentDate.format(new Date(development.from))} – Present`
+                            : developmentDate.formatRange(
+                                  new Date(development.from),
+                                  new Date(development.through)
+                              )}
                     </span>
                 </div>
                 <h3

@@ -16,6 +16,21 @@ export function selectionLine(rows, focus, step) {
     return focus ? rows[visualRow(focus, step)] : undefined
 }
 
+export function makeRows(blocks, count) {
+    const rows = []
+    for (const [index, block] of blocks.entries()) {
+        const next = blocks[index + 1]
+        const end = next?.row ?? count
+        const length = end - block.row
+        const lineCount = next ? next.line - block.line : length
+        for (let row = block.row; row < end; row++) {
+            rows[row] =
+                block.line + Math.floor(((row - block.row) * lineCount) / length)
+        }
+    }
+    return rows
+}
+
 function gapBetween(left, right) {
     const top = Math.max(left.top, right.top)
     const bottom = Math.min(left.bottom, right.bottom)

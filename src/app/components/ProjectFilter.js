@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ProjectStatuses } from './ProjectAvailability'
 import useProjectStatuses from './useProjectStatuses'
 
@@ -22,6 +22,10 @@ export default function ProjectFilter({ filters, entries }) {
     )
     const showStatuses = visibleEntries.some(({ managed }) => managed)
     const statuses = useProjectStatuses(showStatuses, grid)
+
+    useEffect(() => {
+        grid.current.scrollLeft = 0
+    }, [category, technology])
 
     return (
         <>
@@ -64,7 +68,11 @@ export default function ProjectFilter({ filters, entries }) {
             <div
                 id="project-grid"
                 ref={grid}
-                className="project-grid col-span-full grid gap-4"
+                role="region"
+                aria-label="Project results"
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- The mobile scroll region needs keyboard focus.
+                tabIndex={visibleEntries.length > 1 ? 0 : undefined}
+                className="project-grid col-span-full grid min-w-0 gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2"
             >
                 <ProjectStatuses.Provider value={statuses}>
                     {visibleEntries.map(({ id, card }) => (

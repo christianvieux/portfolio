@@ -72,6 +72,8 @@ export default function AboutSection() {
                                             <a
                                                 className="rounded-sm text-violet-ink underline underline-offset-2 hover:text-ink"
                                                 href={certification.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
                                             >
                                                 {certification.name}
                                             </a>

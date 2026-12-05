@@ -1,6 +1,6 @@
 export const gameDevContent = {
     description:
-        'Game development is where I learned to program. **Lua was my first programming language**, and I reached an intermediate level by building gameplay systems and user interfaces and creating animations for games. I also took on **client commissions** on the side, where I learned to clarify what clients needed and adapt my work to fit. Those early projects laid the foundation for my work as a software developer.',
+        'I learned to program by making games. **Lua was my first programming language**, and I reached an intermediate level writing gameplay scripts and building user interfaces. I also created character animations in Blender and took on **client commissions**, where I learned to clarify requirements and adapt my work to what clients needed. Those projects laid the foundation for my work as a software developer.',
     projects: [
         {
             title: 'Monster Animation System',
@@ -10,7 +10,7 @@ export const gameDevContent = {
             description:
                 'Animated fantasy characters throwing objects and swinging heavy weapons.',
             thumbnail:
-                'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083627/Troll_Thumbnail_deinyi.png',
+                'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407097/monster-animation-system_cbcpi5.webp',
             attachments: [
                 {
                     name: 'Troll Swinging Animation',
@@ -30,9 +30,9 @@ export const gameDevContent = {
             role: 'Scripter',
             tech: ['lua'],
             description:
-                'Scripted a movement system with transitions between idle, walking, running, and jumping.',
+                'Scripted how the horse transitions between standing still, walking, running, and jumping.',
             thumbnail:
-                'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083626/Horse_Thumbnail_lylktg.png',
+                'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407103/horse-movement-system_eecjg4.png',
             attachments: [
                 {
                     name: 'Preview',
@@ -54,7 +54,7 @@ export const gameDevContent = {
             description:
                 'Scripted and animated a dog character’s movement, including crouching, sprinting, and swimming.',
             thumbnail:
-                'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083626/Dog_Thumbnail_luvkwl.png',
+                'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407100/dog-character-movement_cfx79n.webp',
             attachments: [
                 {
                     name: 'Preview',

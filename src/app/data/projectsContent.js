@@ -6,7 +6,7 @@ const catalog = [
         id: 'trackfusionweb',
         origin: 'independent',
         contributionType: 'solo',
-        development: { from: '2024-12', through: '2026-11-15' },
+        development: { from: '2024-12', through: '2026-11-15', ongoing: true },
         hosting: {
             kind: 'permanent',
             url: 'https://trackfusionweb.vercel.app/home',
@@ -14,12 +14,12 @@ const catalog = [
         title: 'TrackFusionWeb',
         featured: true,
         thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1739083627/TrackFusionWeb_Thumbnail_ce0rsv.png',
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796452901/trackfusionweb-2026-12-05_yiofaw.png',
         description:
-            'An audio-sharing platform where people can upload, discover, and queue everything from instrumental tracks to sound effects. I designed the upload workflow to process audio in the background and detect tempo and key where applicable.',
+            'Upload and share audio of all kinds, including podcasts, ambient recordings, music, and sound effects. Listeners can discover tracks and queue them for playback. The app can also detect the tempo of songs and instrumentals.',
         demo: {
             available: false,
-            url: 'https://christianvieux-public-files.s3.us-east-1.amazonaws.com/videos/Demo_Video_trackfusionweb.mp4',
+            url: 'https://christianvieux-public-assets-020457827871-us-east-1-an.s3.us-east-1.amazonaws.com/projects/trackfusionweb/walkthrough.mp4',
             timestamps: [
                 { time: '00:00', label: 'Project Overview and Tech Stack' },
                 { time: '01:18', label: 'Homepage and Navigation' },
@@ -28,15 +28,15 @@ const catalog = [
                 { time: '04:04', label: 'Queue System and Playback Controls' },
                 { time: '05:16', label: 'Track Filtering and Search' },
                 { time: '06:39', label: 'Track Upload Demonstration' },
-                { time: '08:28', label: 'Account Settings and Wrap up' },
+                { time: '08:28', label: 'Account Settings and Wrap-Up' },
             ],
         },
         highlights: [
             {
                 title: 'Audio pipeline',
-                description: `I built the frontend with **Next.js** and **React** and the API with **Node.js** and **Express**.
+                description: `I built the frontend with **Next.js** and **React**. The API runs on **Node.js** and uses **Express** to handle requests.
 
-**PostgreSQL** stores application data, and **Redis** queues run audio jobs in the background. Python and FFmpeg validate tracks and detect tempo and key. Files are stored privately in S3 and accessed through time-limited links.`,
+**PostgreSQL** stores application data, and background workers pick up audio jobs from queues backed by **Redis**. The pipeline uses FFmpeg to process audio and Python to estimate tempo for music. Audio files are stored privately in Amazon S3 and served through links that expire.`,
                 termCategories: {
                     'Next.js': 'frontend',
                     React: 'frontend',
@@ -50,7 +50,7 @@ const catalog = [
                 title: 'Infrastructure and delivery',
                 description: `I use **Docker Compose** for local development and **Terraform** to define AWS infrastructure, including EC2.
 
-**GitHub Actions** runs automated tests. The deployment workflow uses temporary AWS credentials (OIDC), Systems Manager, health checks, and rollback.`,
+**GitHub Actions** runs automated tests. The deployment workflow uses OpenID Connect to obtain temporary AWS credentials, deploys through Systems Manager, and uses health checks to determine whether to roll back.`,
                 termCategories: {
                     'Docker Compose': 'cloud',
                     Terraform: 'cloud',
@@ -93,7 +93,7 @@ const catalog = [
         },
         title: 'ChapterList',
         thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748974579/Portfolio/km8uqjtm5kwy3bbpjo0v.jpg',
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407066/chapterlist_cx8fdd.jpg',
         description:
             'A team-built reading tracker that gives readers one place to organize their books and share reviews.',
         contribution:
@@ -123,7 +123,7 @@ const catalog = [
         },
         title: 'QuoteFolio',
         thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748975242/Portfolio/gkoneomahh2e89fwewhe.jpg',
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407079/quotefolio_lknhlv.jpg',
         description:
             'A team project where people can share their own words or a favorite quotation and browse posts from others.',
         contribution:
@@ -153,9 +153,9 @@ const catalog = [
         },
         title: 'Recipes',
         thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748975732/Portfolio/iklyn9daqvpsurmamior.jpg',
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407084/recipes_l6xzv7.webp',
         description:
-            'A recipe-sharing site where home cooks can publish recipes, organize collections, and leave comments. I used the project to practice connecting user accounts and editable content to a database.',
+            'A recipe-sharing site where home cooks can publish recipes, organize collections, and leave comments. I used the project to practice building sign-in and storing user-submitted content in a database.',
         links: [
             {
                 label: 'Source Code',
@@ -172,13 +172,14 @@ const catalog = [
         title: 'Project Hosting Manager',
         featured: true,
         hosting: { kind: 'showcase' },
-        thumbnail: '/phm-console.png',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407082/project-hosting-manager_zikt68.png',
         description:
-            'I built the system that powers three portfolio demos on one shared server. By starting it on demand and shutting it down after the last session, the estimated monthly AWS hosting cost drops from $20.32 to $3.72 at 100 server hours, **about 82% lower** than running the same setup continuously.',
+            'I built a shared hosting system for portfolio demos. It starts the server on demand and shuts it down after the last session. At 100 server hours per month, estimated AWS hosting costs $3.72, **about 82% lower** than the $20.32 estimate for running the same setup continuously.',
         highlights: [
             {
                 title: 'Why I built it',
-                description: `I was spending about $30 a month to keep the previous hosting instance running. I wanted visitors to be able to try the demos at any time, so I built a system that starts one shared server when a demo is requested.`,
+                description: `Hosting my portfolio projects cost about $30 a month. I built Project Hosting Manager so visitors could launch demos on demand while keeping idle hosting costs down.`,
             },
             {
                 title: 'From launch to shutdown',
@@ -188,12 +189,12 @@ const catalog = [
 
 **Idle or time limit reached** → Stop the app → Shut down the server after the last session ends
 
-I use a local console to manage releases and sessions. The **TypeScript** controller ties each launch to a reviewed configuration and **Docker** image. The host verifies the release before starting it.`,
+I use a local console to manage releases and sessions. I wrote the launch controller in **TypeScript**. It selects the approved configuration and **Docker** image for each launch, and the host verifies the release before starting the app.`,
                 termCategories: { TypeScript: 'backend', Docker: 'cloud' },
             },
             {
                 title: 'What it makes possible',
-                description: `ChapterList, QuoteFolio, and Recipes share one hosting setup. Visitors can follow startup progress and enter each app once it is ready. Automatic shutdown removes the need for me to stop demos by hand.
+                description: `Several portfolio demos share one hosting setup. Visitors can follow startup progress and open an app once it is ready. The system manages shutdown automatically, so I can offer live demos without managing each session by hand.
 
 The estimate compares the same AWS setup at 730 hours and 100 hours per month, including startup and shutdown time. It includes the server, public IP address, storage, and supporting AWS services under modeled traffic. The actual bill depends on usage.`,
             },
@@ -213,7 +214,7 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         hosting: { kind: 'showcase' },
         title: 'File Sharing App',
         thumbnail:
-            'https://res.cloudinary.com/dqbydfphk/image/upload/v1748972079/Portfolio/ctyk94f2ctcgk6hzlfmq.jpg',
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407077/file-sharing_x204fp.webp',
         description:
             'A file manager for uploading files and sharing them through links that expire.',
         contribution:
@@ -245,12 +246,12 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
             {
                 title: 'Response checks',
                 description:
-                    'The FastAPI runner sends HTTP requests with a timeout and checks the response status and JSON fields against saved expectations.',
+                    'I built the API with FastAPI. The test runner sends saved HTTP requests, enforces a timeout, and compares response status codes and JSON fields with expected values.',
             },
             {
                 title: 'Saved tests and runs',
                 description:
-                    'The API organizes tests into suites for a project and target. It records results so developers can see which checks failed.',
+                    'The API groups related checks into suites for each project and records the results of each run so developers can see which checks failed.',
             },
         ],
         links: [
@@ -272,7 +273,8 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         development: { from: '2025-03', through: '2025-05-25' },
         hosting: { kind: 'showcase' },
         title: 'Company Website',
-        thumbnail: '/company-website.webp',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407071/company-website_f6bcwx.webp',
         description:
             'A fictional company website I made during General Assembly to practice server-side development. I used Express routes and reusable EJS templates to generate staff profiles and project pages from shared data.',
         links: [
@@ -290,7 +292,8 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         development: { from: '2025-04', through: '2025-04-23' },
         hosting: { kind: 'showcase' },
         title: 'Landscaper Game',
-        thumbnail: '/landscaper-game.webp',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407075/landscaper-game_re4svh.webp',
         thumbnailAlt: 'The Landscaper Game tool shop in a terminal',
         description:
             'A Python terminal game where players mow lawns to earn money and buy better tools. I used it to practice functions, lists, and conditions while tracking the player’s cash and equipment.',
@@ -309,10 +312,11 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         development: { from: '2025-03', through: '2025-03-27' },
         hosting: { kind: 'showcase' },
         title: 'Video Game Library',
-        thumbnail: '/video-game-library.webp',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407064/video-game-library_hyjx7m.webp',
         thumbnailAlt: 'The form for adding a game to Video Game Library',
         description:
-            'A collection manager for adding, editing, rating, and browsing video games by platform or genre. At General Assembly, I used it to practice validating form input and saving records in MongoDB.',
+            'A collection manager where players can add, edit, and rate games and browse their collection by platform or genre. At General Assembly, I used it to practice validating form input and saving records in MongoDB.',
         links: [
             {
                 label: 'Source Code',
@@ -328,7 +332,8 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         development: { from: '2025-03', through: '2025-03-19' },
         hosting: { kind: 'showcase' },
         title: 'When Trees Attack',
-        thumbnail: '/when-trees-attack.webp',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407062/when-trees-attack_hdmf0u.webp',
         thumbnailAlt: 'The When Trees Attack tutorial inside a handheld console frame',
         description:
             'A team project from General Assembly where players choose a level and battle enemies in the browser. I created the tutorial and level-selection layouts and refined the battle screen styling.',
@@ -347,7 +352,8 @@ The estimate compares the same AWS setup at 730 hours and 100 hours per month, i
         development: { from: '2025-02', through: '2025-02-25' },
         hosting: { kind: 'showcase' },
         title: 'Space Station Escape',
-        thumbnail: '/space-station-escape.webp',
+        thumbnail:
+            'https://res.cloudinary.com/dqbydfphk/image/upload/v1796407073/space-station-escape_veomfv.webp',
         thumbnailAlt: 'A terminal session offering a choice between the control room and laboratory',
         description:
             'A terminal adventure about escaping a damaged space station. I used it to practice branching logic and tracking game state, so the player’s choices and inventory determine which routes open up.',

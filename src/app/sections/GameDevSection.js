@@ -1,6 +1,5 @@
 import { ChevronDown } from 'lucide-react'
 import GameDevCard from '../components/GameDevCard'
-import GameDevDisclosure from '../components/GameDevDisclosure'
 import MarkdownText from '../components/MarkdownText'
 import { gameDevContent } from '../data/gameDevContent'
 
@@ -11,7 +10,7 @@ export default function GameDevSection() {
             aria-labelledby="experience-heading"
             className="mt-3 border-t border-line"
         >
-            <GameDevDisclosure>
+            <details className="game-experience">
                 <summary className="game-summary">
                     <h2
                         id="experience-heading"
@@ -43,7 +42,7 @@ export default function GameDevSection() {
                         </div>
                     </div>
                 </div>
-            </GameDevDisclosure>
+            </details>
         </section>
     )
 }

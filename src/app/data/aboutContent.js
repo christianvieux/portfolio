@@ -20,7 +20,7 @@ export const careerJourney = [
     },
     {
         label: '2023',
-        title: 'Moved into web development',
+        title: 'Web development',
         icon: { label: 'Udemy', src: '/udemy.svg' },
         description:
             'Learned **web development** through **Udemy** and built an early version of TrackFusionWeb.',
@@ -36,15 +36,15 @@ export const careerJourney = [
         label: '2026 – Present',
         title: 'Backend & cloud',
         icon: {
-            label: 'Study goal: AWS Certified Developer – Associate',
-            src: '/aws-developer-associate.png',
+            label: 'AWS Solutions Architect – Associate study goal',
+            src: 'https://res.cloudinary.com/dqbydfphk/image/upload/v1796454509/aws-saa-badge_l9ptuf.png',
             size: 28,
         },
         description:
             'Improving **TrackFusionWeb** with **AWS**, Docker, Terraform, and GitHub Actions.',
         certification: {
-            name: 'AWS Certified Developer – Associate',
-            url: 'https://aws.amazon.com/certification/certified-developer-associate/',
+            name: 'AWS Certified Solutions Architect – Associate (SAA-C03)',
+            url: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
         },
     },
 ]

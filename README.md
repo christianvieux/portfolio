@@ -6,7 +6,7 @@ Hi, I’m Christian Vieux. This is where I share projects like TrackFusionWeb, t
 
 ## Explore the site
 
-- **Contact** brings you to my introduction, résumé, email, GitHub, and LinkedIn.
+- **Contact** brings you to my introduction, résumé, email, GitHub, and LinkedIn. The GitHub profile opens in a new tab.
 - **About** shares how I got into programming and the tools I use today.
 - **Work** takes you to my projects. Filter by demo availability or technology, swipe through cards on mobile, or open **Engineering Details** to see how a project was built.
 - Expand **Additional Experience** below the projects to see my earlier game development work.

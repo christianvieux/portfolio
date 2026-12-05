@@ -63,6 +63,9 @@ export default function HeroSection() {
                     <a
                         className="nav-link pl-0 sm:pl-2.5"
                         href={contactContent.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub (opens in a new tab)"
                     >
                         GitHub
                     </a>

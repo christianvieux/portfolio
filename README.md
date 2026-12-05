@@ -2,6 +2,8 @@
 
 Hi, I’m Christian Vieux. This is where I share projects like TrackFusionWeb, the tools I use, and how I got started in programming.
 
+Building a portfolio of your own? Feel free to explore the code, borrow ideas, or fork the site and make it yours. The guide below shows where to add your own story, projects, and style.
+
 **[Visit the live portfolio](https://www.christianvieuxdev.com/)**
 
 ## Explore the site
@@ -15,9 +17,11 @@ Use the sun or moon button to switch themes. On wider screens, click or drag the
 
 ## Run it locally
 
-Install a long-term support (LTS) version of Node.js, version 22.12 or newer. Then run these commands from the project folder.
+To make your own copy, click **Fork** on GitHub, then clone your fork. To look around locally, you can clone this repository directly. Install Node.js 22.12 or a newer LTS version, then run the following with your fork’s clone URL.
 
 ```bash
+git clone https://github.com/YOUR-USERNAME/portfolio.git
+cd portfolio
 npm ci
 npm run dev
 ```
@@ -31,11 +35,13 @@ Open the local site in your browser. [Local preview](http://localhost:3000)
 | `npm run build` | Prepares the site for publishing.          |
 | `npm start`     | Runs the finished site after you build it. |
 
-## Update the portfolio
+## Make it yours
+
+Start with your name, photo, and a short introduction. Then replace the sample projects and contact links with your own. Most of the content lives in `src/app/data`, so you can make those changes without editing components.
 
 | To update | Edit |
 | --- | --- |
-| Introduction and profile photo | [heroContent.js](src/app/data/heroContent.js) |
+| Name, introduction, profile photo, and site URL | [heroContent.js](src/app/data/heroContent.js) |
 | Bio and career milestones | [aboutContent.js](src/app/data/aboutContent.js) |
 | Contact links and résumé | [contactContent.js](src/app/data/contactContent.js) |
 | Projects, thumbnails, demos, and walkthroughs | [projectsContent.js](src/app/data/projectsContent.js) |
@@ -43,12 +49,20 @@ Open the local site in your browser. [Local preview](http://localhost:3000)
 | Technology labels and project filters | [techStack.js](src/app/data/techStack.js) |
 | Footer date and editor-style appearance | [portfolioConfig.js](src/app/data/portfolioConfig.js) |
 
-Set `resumeUrl` to a public HTTPS PDF. For Amazon S3, set `Content-Type` to `application/pdf` and `Content-Disposition` to `attachment; filename="Christian-Vieux-Resume.pdf"` to keep the download behavior.
+### Add your résumé and images
 
-Project cards use `thumbnail` for screenshots, `highlights` for engineering notes, and `development.ongoing` to show “Present” for active projects. Cards without a thumbnail show a code icon. Set `hosting.kind` to `permanent`, `on-demand`, or `showcase`. For on-demand demos, set `hosting.projectId` to the matching Project Hosting Manager catalog ID.
+Set `resumeUrl` to your public HTTPS PDF, or leave it as `null` until yours is ready. If you host it on Amazon S3, set `Content-Type` to `application/pdf` and `Content-Disposition` to `attachment; filename="resume.pdf"`. Use whatever filename you’d like visitors to see when they download it.
 
-Walkthroughs use `demo.url` and optional chapters in `demo.timestamps`. Use a public MP4 that supports byte-range requests so viewers can seek. Set `demo.available` to `true` to show the Walkthrough badge on the project card.
+Use public image URLs for your profile photo and screenshots, and add a short description for each image. If your image host isn’t already listed, add it to `images.remotePatterns` in [next.config.mjs](next.config.mjs).
 
-The site uses Next.js, React, and Tailwind CSS. If you want to change the theme colors, look for `--portfolio-*` in [global.css](src/app/global.css).
+### Add your projects
 
-Timeline icon credits are [General Assembly](https://github.com/generalassembly), [CUNY](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and [Simple Icons](https://simpleicons.org/) for Blender, Udemy, and Terraform.
+Pick a few projects you’d like to share. For each one, add a short description, the tools you used, and a screenshot and links if you have them. Use a live demo when one is available, or list the project as a showcase.
+
+### Make the finishing touches
+
+The site uses Next.js, React, and Tailwind CSS. To change the theme colors, look for `--portfolio-*` in [global.css](src/app/global.css). Set `appearance.editorExperience` to `false` for a simpler layout and set `lastUpdated` to your update date in `YYYY-MM-DD` format.
+
+Before sharing your version, run `npm run lint` and `npm run build`. Preview it on desktop and mobile, and check that your contact links, résumé download, images, and demos work.
+
+Icon credits are [General Assembly](https://github.com/generalassembly), [CUNY](https://www.cuny.edu/about/administration/offices/communications-marketing/university-identity/logo/), and [Simple Icons](https://simpleicons.org/) for Blender and Udemy.
